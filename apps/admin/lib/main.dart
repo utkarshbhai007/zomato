@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:core/core.dart';
 import 'package:models/models.dart';
 import 'package:ui/ui.dart';
+import 'package:firebase/firebase.dart';
 
 void main() {
   runApp(const AdminWebDashboard());
@@ -30,6 +31,12 @@ class AdminMainLayout extends StatefulWidget {
 
 class _AdminMainLayoutState extends State<AdminMainLayout> {
   int _selectedNavIndex = 0;
+  final SupportRepository _supportRepo = MockSupportRepository();
+  final TextEditingController _agentReplyController = TextEditingController();
+
+  List<SupportTicketModel> _tickets = [];
+  SupportTicketModel? _selectedTicket;
+  List<SupportMessageModel> _messages = [];
 
   final List<RestaurantModel> _pendingRestaurants = [
     const RestaurantModel(
@@ -61,6 +68,50 @@ class _AdminMainLayoutState extends State<AdminMainLayout> {
   ];
 
   @override
+  void initState() {
+    super.initState();
+    _loadTickets();
+  }
+
+  Future<void> _loadTickets() async {
+    final res = await _supportRepo.getAllTickets();
+    if (res.isSuccess) {
+      setState(() {
+        _tickets = res.successOrNull!;
+        if (_tickets.isNotEmpty) {
+          _selectedTicket = _tickets.first;
+          _loadMessages(_selectedTicket!.id);
+        }
+      });
+    }
+  }
+
+  Future<void> _loadMessages(String ticketId) async {
+    final res = await _supportRepo.getTicketMessages(ticketId);
+    if (res.isSuccess) {
+      setState(() => _messages = res.successOrNull!);
+    }
+  }
+
+  Future<void> _sendAgentReply() async {
+    if (_selectedTicket == null || _agentReplyController.text.trim().isEmpty) return;
+    final text = _agentReplyController.text.trim();
+    _agentReplyController.clear();
+
+    final res = await _supportRepo.sendMessage(
+      ticketId: _selectedTicket!.id,
+      senderId: 'agent_1',
+      senderName: 'Support Agent Priya',
+      senderRole: UserRole.supportAgent,
+      message: text,
+    );
+
+    if (res.isSuccess) {
+      _loadMessages(_selectedTicket!.id);
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Row(
@@ -84,6 +135,7 @@ class _AdminMainLayoutState extends State<AdminMainLayout> {
               NavigationRailDestination(icon: Icon(Icons.dashboard), label: Text('Overview')),
               NavigationRailDestination(icon: Icon(Icons.storefront), label: Text('Approvals')),
               NavigationRailDestination(icon: Icon(Icons.confirmation_number), label: Text('Coupons')),
+              NavigationRailDestination(icon: Icon(Icons.support_agent), label: Text('Support')),
               NavigationRailDestination(icon: Icon(Icons.settings), label: Text('Settings')),
             ],
           ),
@@ -173,7 +225,97 @@ class _AdminMainLayoutState extends State<AdminMainLayout> {
                     ],
                   ),
 
-                  // Tab 3: System Settings
+                  // Tab 3: Support Chat & Ticket Inbox
+                  Row(
+                    children: [
+                      // Ticket Inbox List
+                      SizedBox(
+                        width: 320,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Text('SUPPORT TICKETS', style: AppTypography.titleLarge),
+                            const SizedBox(height: 12),
+                            Expanded(
+                              child: ListView(
+                                children: _tickets.map((ticket) => Card(
+                                  color: _selectedTicket?.id == ticket.id ? AppColors.primaryLight : null,
+                                  child: ListTile(
+                                    title: Text(ticket.subject, style: AppTypography.titleMedium),
+                                    subtitle: Text('Order #${ticket.orderId ?? 'General'}'),
+                                    onTap: () {
+                                      setState(() => _selectedTicket = ticket);
+                                      _loadMessages(ticket.id);
+                                    },
+                                  ),
+                                )).toList(),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const VerticalDivider(width: 32),
+
+                      // Live Agent Chat Panel
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              _selectedTicket != null ? 'Ticket #${_selectedTicket!.id} - ${_selectedTicket!.subject}' : 'Select a ticket',
+                              style: AppTypography.titleLarge,
+                            ),
+                            const SizedBox(height: 12),
+                            Expanded(
+                              child: ListView.builder(
+                                itemCount: _messages.length,
+                                itemBuilder: (context, index) {
+                                  final m = _messages[index];
+                                  final isAgent = m.senderRole == UserRole.supportAgent;
+                                  return Align(
+                                    alignment: isAgent ? Alignment.centerRight : Alignment.centerLeft,
+                                    child: Container(
+                                      margin: const EdgeInsets.only(bottom: 8),
+                                      padding: const EdgeInsets.all(12),
+                                      decoration: BoxDecoration(
+                                        color: isAgent ? AppColors.primary : AppColors.surfaceLight,
+                                        borderRadius: BorderRadius.circular(8),
+                                      ),
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          Text(m.senderName, style: TextStyle(color: isAgent ? Colors.white70 : AppColors.primary, fontWeight: FontWeight.bold, fontSize: 11)),
+                                          Text(m.message, style: TextStyle(color: isAgent ? Colors.white : AppColors.textPrimary)),
+                                        ],
+                                      ),
+                                    ),
+                                  );
+                                },
+                              ),
+                            ),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: TextField(
+                                    controller: _agentReplyController,
+                                    decoration: const InputDecoration(hintText: 'Type official agent reply...'),
+                                  ),
+                                ),
+                                const SizedBox(width: 8),
+                                AppButton(
+                                  text: 'REPLY',
+                                  width: 90,
+                                  onPressed: _sendAgentReply,
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+
+                  // Tab 4: System Settings
                   const SingleChildScrollView(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,

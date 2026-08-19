@@ -7,6 +7,7 @@ import 'screens/restaurant_detail_screen.dart';
 import 'screens/cart_checkout_screen.dart';
 import 'screens/order_tracking_screen.dart';
 import 'screens/wallet_screen.dart';
+import 'screens/support_chat_screen.dart';
 
 void main() {
   runApp(const CustomerApp());
@@ -141,6 +142,9 @@ class _MainNavigationWrapperState extends State<MainNavigationWrapper> {
 
           // Tab 3: Customer Wallet
           const CustomerWalletScreen(),
+
+          // Tab 4: Live Support Chat
+          const CustomerSupportChatScreen(),
         ],
       ),
       bottomNavigationBar: BottomNavigationBar(
@@ -165,6 +169,7 @@ class _MainNavigationWrapperState extends State<MainNavigationWrapper> {
           ),
           const BottomNavigationBarItem(icon: Icon(Icons.delivery_dining), label: 'Track Order'),
           const BottomNavigationBarItem(icon: Icon(Icons.account_balance_wallet_outlined), label: 'Wallet'),
+          const BottomNavigationBarItem(icon: Icon(Icons.support_agent), label: 'Support'),
         ],
       ),
     );
