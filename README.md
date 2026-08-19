@@ -4,6 +4,22 @@ Complete multi-vendor food delivery ecosystem connecting Customers, Restaurants,
 
 ---
 
+## 🌐 Pushing to GitHub / GitLab
+
+To push this repository to your GitHub or GitLab remote server:
+
+```bash
+# 1. Create a new empty repository on GitHub / GitLab (without adding README or license)
+# 2. Add your remote repository URL:
+git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git
+
+# 3. Rename branch to main (if required) and push:
+git branch -M main
+git push -u origin main
+```
+
+---
+
 ## 🏗️ Monorepo Architecture
 
 ```
@@ -20,7 +36,7 @@ main-zomato/
 │   ├── admin/          # Admin Web Dashboard (GMV & Commission KPIs, Merchant Approvals, Coupon Manager, Settings)
 │   └── web/            # Customer Web Ordering Platform (Responsive multi-column food marketplace)
 ├── functions/          # TypeScript Firebase Cloud Functions (createOrder, createRazorpayOrder, verifyRazorpayPayment, updateOrderStatus)
-├── scripts/            # Firestore seed data generator script
+├── scripts/            # Firestore seed data generator script (`seed_data.dart`)
 ├── firestore.rules     # Database security rules enforcing role-based permissions
 ├── storage.rules       # Cloud Storage security rules for KYC & restaurant media
 └── firestore.indexes.json # Composite database query indexes
