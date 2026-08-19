@@ -1,0 +1,5 @@
+library firebase;
+
+export 'repositories/auth_repository.dart';
+export 'repositories/restaurant_repository.dart';
+export 'repositories/order_repository.dart';

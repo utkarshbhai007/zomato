@@ -1,0 +1,16 @@
+name: seed_script
+description: Firestore seed data generator for Multi-Vendor Food Delivery Platform.
+version: 1.0.0
+publish_to: 'none'
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  core:
+    path: ../packages/core
+  models:
+    path: ../packages/models
+
+dev_dependencies:
+  lints: ^3.0.0

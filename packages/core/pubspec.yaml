@@ -1,0 +1,14 @@
+name: core
+description: Shared core utilities, constants, formatters, and exceptions for Multi-Vendor Food Delivery Platform.
+version: 1.0.0
+publish_to: 'none'
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  intl: ^0.19.0
+
+dev_dependencies:
+  test: ^1.25.0
+  lints: ^3.0.0

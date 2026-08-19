@@ -1,0 +1,1080 @@
+Product Requirements Document (PRD)
+Multi-Vendor Food Delivery Platform — Flutter + Firebase
+Prepared for: Udaan Works
+Document version: 1.0 | Date: 19 August 2026
+Source baseline: uploaded proposal addendum, technical architecture, database schema and development plan. This PRD intentionally supersedes the earlier React Native + Node.js + MongoDB architecture with Flutter + Firebase as requested.
+
+1. Executive Summary
+The product is a multi-vendor food delivery ecosystem similar in core workflow to major food-delivery marketplaces. It will connect customers, restaurants, delivery riders and platform administrators through a coordinated set of mobile applications and web dashboards.
+The system will consist of five primary surfaces: Customer Mobile App, Restaurant Partner App, Rider/Delivery Partner App, Admin Web Dashboard, and Customer Ordering Website. The platform will use Flutter/Dart for application development and Firebase as the managed backend platform. Google Maps Platform will provide location, maps, places, geocoding and routing. Razorpay will provide online payments. Firebase Cloud Messaging will provide push notifications.
+The architecture is designed to minimize custom infrastructure while retaining full control over business rules through Firebase Cloud Functions. Firestore will be the primary operational database, Firebase Authentication will manage identities, Cloud Storage will store media and documents, and Cloud Functions will enforce trusted server-side calculations such as order totals, coupons, payment verification, commissions and payouts.
+2. Product Goals
+Enable customers to discover nearby restaurants, browse menus, place orders, pay online or by COD where enabled, track delivery and rate their experience.
+Give restaurants tools for onboarding, KYC/document submission, menu management, order acceptance, preparation workflow, promotions and business reporting.
+Give riders tools for onboarding/KYC, online/offline availability, order acceptance, navigation, delivery status, earnings and support.
+Give administrators complete control over users, restaurants, riders, orders, payments, commissions, coupons, banners, content, reports, support and platform settings.
+Support real-time order state and rider location updates without requiring a separately managed WebSocket server.
+Create an architecture that can scale from an MVP to a production marketplace using Firebase services and modular Cloud Functions.
+3. Non-Goals / Out of Scope for MVP
+Own fleet management or warehouse/inventory management.
+Restaurant POS hardware integration unless separately approved.
+Advanced route optimization across multiple simultaneous deliveries.
+International tax/payment rules; initial launch is India-focused.
+Subscription/loyalty membership program unless included in a later phase.
+Dark-store grocery/quick-commerce workflows.
+Native desktop applications; admin and web surfaces will run in browsers.
+4. User Roles
+Role
+Surface
+Primary responsibilities
+Customer
+Flutter Android/iOS + web
+Discover, order, pay, track, review, support
+Restaurant Owner/Staff
+Flutter Android/iOS
+Manage restaurant, menu, orders, offers, availability
+Rider
+Flutter Android/iOS
+Accept deliveries, navigate, update status, collect COD, earnings
+Admin/Super Admin
+Flutter Web
+Platform configuration, approvals, monitoring, finance, support
+Support Agent
+Admin Web
+Tickets, customer/order issue resolution
+Finance/Admin
+Admin Web
+Payments, refunds, commissions, payouts, reports
+5. Platform Surfaces
+Application
+Technology
+Key modules
+Customer App
+Flutter + Dart
+Auth, home, search, restaurant, cart, checkout, tracking, orders, profile, support
+Restaurant App
+Flutter + Dart
+Onboarding, dashboard, orders, menu, offers, earnings, profile
+Rider App
+Flutter + Dart
+Onboarding, KYC, availability, delivery jobs, navigation, earnings, profile
+Admin Dashboard
+Flutter Web + Dart
+KPIs, approvals, orders, users, restaurants, riders, finance, marketing, support, settings
+Customer Website
+Flutter Web
+SEO-aware landing/catalog/order experience, restaurant discovery, menu, cart, checkout, order status
+6. Recommended Technology Stack
+Layer
+Technology
+Purpose
+Mobile/UI
+Flutter
+Single Dart codebase for Android and iOS
+Web UI
+Flutter Web
+Admin and customer web surfaces
+Language
+Dart
+Application/business UI code
+Authentication
+Firebase Authentication
+Phone OTP, email/password and optional Google/Apple
+Database
+Cloud Firestore
+Users, restaurants, menus, carts, orders, reviews, settings, support
+Server logic
+Firebase Cloud Functions
+Trusted calculations, payment verification, workflows, notifications, scheduled jobs
+File storage
+Firebase Cloud Storage
+Restaurant images, menu images, KYC files, profile media
+Push
+Firebase Cloud Messaging
+Order, rider, restaurant and promotional notifications
+Analytics
+Firebase Analytics
+Funnels, events, conversion and retention
+Crash monitoring
+Firebase Crashlytics
+Mobile crash reporting
+Security
+Firebase App Check + Security Rules
+Protect Firestore/Storage/Functions
+Maps
+Google Maps Platform
+Maps, Places, geocoding, directions, distance/ETA
+Payments
+Razorpay
+UPI/cards/netbanking/wallets as supported
+Hosting
+Firebase Hosting
+Flutter Web deployment and landing pages
+CI/CD
+GitHub Actions / Codemagic
+Automated builds, tests and release pipelines
+7. Firebase Architecture
+7.1 Firebase Services
+Firebase Authentication: identity, phone OTP and social/email authentication.
+Cloud Firestore: transactional marketplace data and real-time listeners.
+Cloud Functions for Firebase: all privileged operations and integrations.
+Cloud Storage: images, restaurant documents, KYC documents and other uploads.
+Firebase Cloud Messaging: push notifications with role/topic/token targeting.
+Firebase App Check: reduce abuse from unauthorized clients.
+Firebase Analytics: product analytics and marketing attribution.
+Firebase Crashlytics: production crash monitoring.
+Firebase Remote Config: remotely controlled feature flags, banners and selected UI/business configuration.
+Firebase Hosting: customer web and admin web deployment.
+Firebase Performance Monitoring: app/network performance telemetry.
+7.2 Trusted Backend Rule
+The Flutter clients must never be trusted for money, commission, discount, delivery-fee or payment-state calculations. The client sends intent and identifiers; Cloud Functions read authoritative Firestore data, validate permissions and calculate the final values.
+7.3 Environment Strategy
+Environment
+Firebase project
+Purpose
+Development
+food-platform-dev
+Developer testing and seed data
+Staging
+food-platform-staging
+Client/UAT and release candidate testing
+Production
+food-platform-prod
+Live users and transactions
+8. Core Business Workflow
+Customer signs in and grants location permission.
+Customer selects a delivery address or enters an address manually.
+Platform resolves address coordinates and displays nearby approved restaurants.
+Customer opens a restaurant, selects menu items and customizations, and adds them to cart.
+Checkout validates restaurant availability, item availability, delivery address, coupon and payment method.
+A Cloud Function calculates the authoritative order total and creates the order.
+If online payment is selected, a server-created Razorpay order is returned to the app; payment is completed and verified server-side.
+Restaurant receives an instant push/real-time order notification and accepts or rejects within the configured response window.
+Restaurant prepares the order and marks it ready for pickup.
+Assignment logic selects an eligible nearby online rider.
+Rider accepts, navigates to restaurant, picks up the order and starts delivery.
+Customer receives live order status and rider location updates where available.
+Rider completes delivery using configured proof-of-delivery rules.
+Order is finalized; commission and payout ledger entries are created.
+Customer can rate restaurant and rider and raise support issues.
+9. Customer App — Detailed PRD
+9.1 Authentication & Onboarding
+Splash screen with branded loading state.
+Onboarding carousel explaining discovery, ordering and live delivery tracking.
+Phone OTP authentication through Firebase Auth.
+Optional email/password, Google and Apple sign-in based on launch configuration.
+New-user profile completion: name, email (optional), profile photo (optional).
+Location permission prompt with explanation.
+Terms, privacy policy and consent capture.
+Session persistence and secure logout.
+Account deletion request flow.
+9.2 Home
+Current delivery location/address selector.
+Search bar.
+Restaurant/category discovery.
+Promotional banners controlled by admin.
+Food/category chips.
+Nearby restaurants.
+Popular restaurants.
+Top-rated restaurants.
+Offers and coupon section.
+Recently ordered / reorder section.
+Skeleton loading, empty states and error recovery.
+Restaurant open/closed indication.
+9.3 Search
+Search restaurants, cuisines, dishes and categories.
+Recent searches.
+Filters: cuisine, veg/non-veg, rating, delivery fee, offers, distance and open now.
+Sorting: relevance, rating, delivery time, distance and price where applicable.
+Search result cards with image, name, rating, cuisine, ETA and delivery fee.
+9.4 Restaurant Detail
+Restaurant cover image/logo.
+Name, cuisine, rating, review count, ETA, distance and delivery fee.
+Open/closed state and operating hours.
+About information.
+Menu grouped by category.
+Item image, name, description, price, veg marker, availability.
+Add-ons/customizations.
+Quantity controls.
+Restaurant-specific offers.
+Customer reviews and ratings.
+Share restaurant.
+Favourite restaurant.
+9.5 Cart
+Selected items and quantities.
+Item customization summary.
+Item subtotal.
+Delivery fee.
+Platform/service fee if enabled.
+Tax/GST line where applicable.
+Coupon/offer application.
+Discount.
+Final payable total calculated/confirmed by backend.
+Minimum order validation.
+Restaurant availability validation.
+Remove item/clear cart confirmation.
+9.6 Checkout
+Select/add/edit delivery address.
+Map pin confirmation.
+Delivery instructions.
+Contact phone.
+Coupon selection.
+Payment method selection: Razorpay and COD if enabled.
+Final price breakdown.
+Terms/refund acknowledgement.
+Place order CTA with loading/idempotency protection.
+Payment failure recovery without accidental duplicate orders.
+9.7 Order Tracking
+Order ID and restaurant details.
+Timeline: placed, accepted, preparing, ready, rider assigned, picked up, on the way, delivered/cancelled.
+Live map when rider tracking is active.
+Rider name/photo/rating where permitted.
+Call/chat/support actions subject to privacy and implementation.
+Estimated delivery time.
+Order item summary.
+Payment status.
+Cancel order when policy permits.
+Report issue.
+9.8 Orders & Profile
+Current orders.
+Past orders.
+Order detail and invoice/receipt.
+Reorder.
+Rate restaurant/rider.
+Saved addresses.
+Favourite restaurants.
+Notifications preferences.
+Profile settings.
+Privacy/terms.
+Support tickets.
+Logout and account deletion.
+10. Restaurant Partner App — Detailed PRD
+10.1 Restaurant Onboarding
+Phone/email authentication.
+Restaurant name, description, cuisine and contact details.
+Address and map location.
+Logo and cover upload.
+Operating hours and holidays.
+FSSAI/license details.
+GST/business information if required.
+Bank/payout information through restricted workflow.
+Document uploads to Firebase Storage.
+Application status: draft, pending, approved, rejected, suspended.
+Admin remarks and resubmission.
+10.2 Restaurant Dashboard
+Today orders.
+Pending orders requiring action.
+Preparing orders.
+Ready orders.
+Completed/cancelled orders.
+Today sales and basic earnings.
+Restaurant open/closed toggle.
+Quick access to menu and offers.
+Critical alerts.
+10.3 Order Management
+New-order notification.
+Accept/reject with reason.
+Configurable preparation time.
+Mark preparing.
+Mark ready for pickup.
+View customer delivery notes.
+View payment/COD method.
+Order history.
+Cancellation workflow subject to policy.
+Order issue/support access.
+10.4 Menu Management
+Create/edit/delete categories.
+Create/edit menu items.
+Price, description and image.
+Veg/non-veg indicator.
+Availability/in-stock toggle.
+Add-ons and variants.
+Recommended/bestseller flag.
+Bulk availability controls.
+Ordering/sorting within category.
+10.5 Offers & Marketing
+View admin-created campaigns.
+Restaurant-specific offers where permitted.
+Offer eligibility and validity display.
+Performance summary.
+10.6 Restaurant Reports
+Orders by date range.
+Gross sales.
+Discounts.
+Commission.
+Net payable.
+Cancellation/refund summary.
+Top-selling items.
+Ratings summary.
+Exportable reports where enabled.
+11. Rider App — Detailed PRD
+11.1 Rider Onboarding/KYC
+Phone authentication.
+Personal profile.
+Vehicle type.
+Driving/license and identity documents.
+Vehicle document upload.
+Bank/payout details.
+Profile review status.
+Admin approval/rejection and resubmission.
+11.2 Availability
+Online/offline toggle.
+Location permission.
+Background location permission only where legally and technically required.
+Location heartbeat/update interval configured server-side.
+Low-battery/network handling.
+Automatic offline state after prolonged disconnect if configured.
+11.3 Delivery Jobs
+New job notification.
+Pickup restaurant information.
+Estimated distance/time.
+Order value and payment type where policy permits.
+Accept/reject.
+Job timeout.
+Navigation launch.
+Pickup arrival.
+Confirm pickup.
+Start delivery.
+Delivery completion.
+Proof of delivery if enabled.
+COD collection confirmation if applicable.
+11.4 Earnings
+Per-order earnings.
+Bonuses/incentives.
+Adjustments.
+COD collected.
+Pending payout.
+Paid payout.
+Date filters.
+Settlement details.
+12. Admin Dashboard — Detailed PRD
+12.1 Dashboard
+Total orders, sales, customers, restaurants and riders.
+Orders today and current status distribution.
+Gross merchandise value.
+Platform commission.
+Refunds/cancellations.
+Active restaurants.
+Online riders.
+New users.
+Revenue charts and operational charts.
+Date/location filters.
+12.2 User Management
+Search/filter customers.
+View profile and order history.
+Block/unblock.
+Account status.
+Support history.
+Delete/deactivate according to policy.
+12.3 Restaurant Management
+Pending approvals.
+Approved/suspended restaurants.
+View/edit restaurant profile.
+KYC/document review.
+Operating hours.
+Commission override.
+Menu review.
+Ratings/reviews moderation.
+Restaurant performance.
+12.4 Rider Management
+Pending KYC.
+Approve/reject/suspend.
+View online/offline status.
+View current/last location where authorized.
+Order history.
+Earnings/payouts.
+Performance and cancellation metrics.
+12.5 Order Operations
+Global order search.
+Filter by date, status, restaurant, customer and rider.
+Full order timeline.
+Payment status.
+Manual operational intervention with audit logging.
+Cancellation/refund action subject to permission.
+Support ticket linkage.
+12.6 Finance
+Payment transaction list.
+Razorpay payment IDs/order IDs.
+Successful/failed/refunded payments.
+Platform commission ledger.
+Restaurant payout ledger.
+Rider payout ledger.
+COD reconciliation.
+Settlement status.
+Date-range reports.
+Export CSV where enabled.
+12.7 Coupons & Banners
+Create flat or percentage coupons.
+Minimum order value.
+Maximum discount.
+Usage limits.
+Per-user usage limit.
+Restaurant/category applicability.
+Start/end date.
+Active/inactive.
+Home-page banners with image, deep-link and schedule.
+12.8 Support
+Ticket inbox.
+Priority/status.
+Order-linked tickets.
+Customer/restaurant/rider conversation.
+Internal notes.
+Assignment to support agent.
+Resolution and audit trail.
+12.9 Settings
+Commission defaults.
+Delivery fee rules.
+Minimum order.
+Tax/fee configuration.
+Cancellation windows and policies.
+Supported payment methods.
+Operational radius.
+Support contact.
+Notification templates.
+Feature flags.
+Maintenance mode.
+13. Customer Ordering Website
+Responsive Flutter Web experience for desktop/tablet/mobile browsers.
+SEO-friendly public landing pages where technically supported.
+Restaurant discovery by location.
+Search and category browsing.
+Restaurant detail and menu.
+Cart and checkout.
+Firebase Authentication.
+Razorpay checkout.
+Order confirmation.
+Order tracking page.
+Account/order history.
+Deep links from promotional campaigns.
+Terms, privacy, refund and contact pages.
+SEO note: Flutter Web can deliver the requested web product, but traditional search-engine SEO is generally stronger with server-rendered web frameworks. If organic restaurant/dish SEO becomes a major acquisition channel, a later phase can introduce a dedicated SEO-rendered public marketing/catalog layer while retaining Flutter for authenticated product workflows.
+14. Notifications
+Event
+Recipient
+Channel
+New order
+Restaurant
+FCM push + in-app
+Order accepted/rejected
+Customer
+FCM + in-app
+Preparing/ready
+Customer
+FCM + in-app
+Rider assigned
+Customer
+FCM + in-app
+New delivery job
+Rider
+FCM + in-app
+Pickup/delivery status
+Customer
+FCM + in-app
+Payment success/failure
+Customer
+FCM + in-app
+Cancellation/refund
+Affected parties
+FCM + in-app
+Payout processed
+Restaurant/Rider
+FCM + in-app
+Promotional campaign
+Customers
+FCM/topic where consented
+Support reply
+Ticket owner
+FCM + in-app
+15. Firestore Data Model
+Collection
+Purpose
+Important fields
+users
+Customer/admin identity profile
+uid, role, name, phone, email, status, createdAt
+addresses
+Saved delivery addresses
+userId, label, lat, lng, formattedAddress
+restaurants
+Restaurant master data
+ownerId, name, location, status, hours, rating, commission
+restaurant_staff
+Restaurant staff access
+restaurantId, uid, role, status
+menu_categories
+Restaurant menu categories
+restaurantId, name, sortOrder, active
+menu_items
+Menu items
+restaurantId, categoryId, name, price, addOns, stock
+riders
+Rider profile/KYC state
+uid, vehicle, status, online, location, rating
+orders
+Authoritative order documents
+customerId, restaurantId, riderId, items, totals, status
+order_events
+Immutable order event/audit stream
+orderId, eventType, actorId, timestamp, metadata
+carts
+Temporary cart state
+userId, restaurantId, items, updatedAt
+payments
+Payment records
+orderId, provider, providerOrderId, providerPaymentId, status
+coupons
+Coupon rules
+code, type, value, limits, validity
+coupon_redemptions
+Usage ledger
+couponId, userId, orderId, amount
+reviews
+Ratings/reviews
+orderId, restaurantId, riderId, userId, rating, text
+payouts
+Settlement records
+recipientType, recipientId, amount, status, period
+support_tickets
+Support cases
+createdBy, role, orderId, status, priority
+support_messages
+Ticket messages
+ticketId, senderId, text, timestamp
+banners
+Marketing banners
+imageUrl, deepLink, active, startAt, endAt
+notifications
+In-app notification inbox
+recipientId, title, body, type, readAt
+settings
+Platform configuration
+commission, fees, policies, feature flags
+audit_logs
+Admin/security actions
+actorId, action, resource, before/after, timestamp
+device_tokens
+FCM tokens
+uid, token, platform, lastSeenAt
+16. Firestore Security Model
+Users may read/update only their own permitted profile fields.
+Customers may read their own carts, addresses, orders, notifications and tickets.
+Restaurants may read/write only data belonging to their restaurant and only fields allowed by role.
+Riders may read only jobs assigned/available to them and write only their own operational status/location fields.
+Admins have role-based access; sensitive finance/KYC operations require elevated permissions.
+Clients must not be allowed to write authoritative order totals, commission, payment verification state or payout state directly.
+Cloud Functions perform privileged writes using Admin SDK.
+Storage rules must restrict KYC documents to authorized admin/owner workflows.
+Every privileged admin mutation must create an audit log.
+17. Cloud Functions — Required Functions
+Function
+Trigger/type
+Purpose
+createOrder
+Callable
+Validate cart, calculate totals, create order
+createRazorpayOrder
+Callable
+Create server-side payment order
+verifyRazorpayPayment
+Callable/HTTP webhook
+Verify payment signature and update payment/order
+handleRazorpayWebhook
+HTTP
+Receive authoritative payment/refund events
+applyCoupon
+Callable
+Validate coupon and calculate discount
+assignRider
+Firestore/Callable
+Find eligible rider and create assignment
+sendOrderNotification
+Firestore trigger
+Notify relevant role after status changes
+updateOrderStatus
+Callable
+Validate role/state transition
+updateRiderLocation
+Callable/HTTP
+Validate rider location updates
+calculatePayout
+Scheduled/trigger
+Create payout ledger entries
+expirePendingOrders
+Scheduled
+Cancel stale orders based on policy
+expireCoupons
+Scheduled
+Deactivate expired campaigns
+cleanupTokens
+Scheduled
+Remove invalid FCM tokens
+generateReports
+Callable/Scheduled
+Aggregate operational/finance reports
+moderateReview
+Callable
+Admin review/moderation workflow
+18. Order State Machine
+Valid transitions must be enforced by Cloud Functions. Invalid client requests must fail.
+State
+Allowed next states
+placed
+accepted, cancelled
+accepted
+preparing, cancelled
+preparing
+ready_for_pickup, cancelled
+ready_for_pickup
+rider_assigned, cancelled
+rider_assigned
+picked_up, cancelled
+picked_up
+on_the_way
+on_the_way
+delivered, delivery_issue
+delivered
+closed
+cancelled
+closed
+19. Pricing & Commission Engine
+itemsTotal = sum(authoritative menu item prices × quantities + add-ons).
+Discount is calculated from the authoritative coupon rules.
+Delivery fee is calculated from configured base/distance/zone rules.
+Tax/fees are calculated from the configured business rules.
+Grand total is calculated server-side.
+Restaurant commission is calculated from the configured commission percentage and policy.
+Rider earning is calculated independently from restaurant commission.
+All currency values should use integer minor units where practical to avoid floating-point monetary errors.
+Every final calculation should be stored as a snapshot on the order so historical orders do not change when menu prices or commission settings change.
+20. Payments — Razorpay
+Client must use the business's Razorpay account.
+Cloud Function creates the Razorpay order using the authoritative payable amount.
+Flutter opens Razorpay checkout.
+Client callback is not sufficient to mark an order paid.
+Server verifies Razorpay signature and/or webhook event.
+Payment record stores provider order ID and payment ID.
+Only verified server state can transition order paymentStatus to paid.
+Handle failed, cancelled, captured, refunded and disputed states.
+Use idempotency keys to prevent duplicate orders/payment attempts.
+Refunds must be initiated through privileged admin/business workflows.
+21. Maps & Location
+Google Maps SDK for Flutter on Android/iOS.
+Google Maps JavaScript/Maps integration for web where needed.
+Places Autocomplete for address search.
+Geocoding for address/coordinates.
+Directions/Routes for rider navigation and ETA.
+Restaurant coordinates stored as latitude/longitude.
+Rider current location stored with timestamp and accuracy.
+Only approved/active restaurants should appear in customer discovery.
+Location collection must be transparent and consent-based.
+Background rider location should be limited to operational requirements and platform/store policies.
+22. Rider Assignment Logic
+Identify the order's restaurant pickup coordinates.
+Query riders who are approved, online, available and recently active.
+Filter by service area and current location freshness.
+Rank by distance, availability and optional workload/fairness rules.
+Send a delivery request to the best candidate.
+Set a short acceptance timeout.
+If rejected/expired, move to the next eligible rider.
+If no rider accepts, notify restaurant/admin and apply configured retry/escalation logic.
+Prevent two active jobs from conflicting when the business rule disallows it.
+23. Search & Discovery
+MVP: Firestore-compatible search using normalized searchable fields and filters.
+Restaurant search by name, cuisine and tags.
+Dish search through menu item index fields.
+Nearby discovery by geospatial strategy.
+Later scale option: Algolia/Typesense/Elastic-compatible search if Firestore search becomes insufficient.
+Do not introduce a search vendor in MVP unless traffic/requirements justify it.
+24. Reviews & Ratings
+Customer may review only completed eligible orders.
+Restaurant rating and rider rating are separate.
+One review per eligible order component unless policy allows edits.
+Admin can hide/remove abusive content.
+Aggregate ratings are updated through trusted backend logic.
+Ratings shown to users should be derived from approved reviews.
+25. Support & Dispute Management
+Customers can open order-linked or general tickets.
+Restaurants and riders can open operational/settlement tickets.
+Support agents can reply, assign, prioritize and resolve.
+Refund/cancellation decisions require role permission.
+Every financial adjustment creates an audit record.
+Support history is retained for operational traceability.
+26. Legal, Policy & Compliance Pages
+Terms & Conditions.
+Privacy Policy.
+Refund & Cancellation Policy.
+Restaurant Partner Terms.
+Rider/Delivery Partner Terms.
+Cookie/analytics disclosure for web where applicable.
+Consent for promotional notifications.
+Account deletion/data deletion request.
+Payment disclaimer and third-party payment processor terms.
+These documents must be reviewed/approved by the business's legal advisor before production.
+27. Admin Roles & Permissions
+Permission area
+Super Admin
+Operations
+Finance
+Support
+Users
+Full
+View/manage
+View
+View
+Restaurants
+Full
+Approve/manage
+View
+View
+Riders
+Full
+Approve/manage
+View
+View
+Orders
+Full
+Full
+View
+Support actions
+Payments/refunds
+Full
+Limited
+Full
+No
+Payouts
+Full
+View
+Full
+No
+Coupons/banners
+Full
+Full
+View
+No
+Support
+Full
+Full
+No
+Full
+Settings
+Full
+Limited
+Finance settings
+No
+Audit logs
+Full
+View
+View relevant
+View relevant
+28. UI/UX Requirements
+Clean, modern food-marketplace visual language.
+Responsive layouts for common Android/iOS phones and web breakpoints.
+Accessible typography and touch targets.
+Consistent design system: colors, typography, spacing, buttons, cards, inputs, dialogs, bottom sheets.
+Light mode required; dark mode optional unless specified.
+Loading, empty, offline, permission-denied and error states for every major screen.
+Use skeleton loaders for network-heavy screens.
+Confirm destructive actions.
+Do not expose raw internal errors to users.
+Use localized currency formatting and date/time formatting.
+29. Performance Requirements
+Cold-start optimization and lazy loading.
+Paginate large Firestore collections.
+Use indexed queries; avoid unbounded reads.
+Compress and resize uploaded images.
+Cache restaurant/menu data where safe.
+Minimize live listeners to screens that actually require them.
+Throttle rider location updates based on movement and operational need.
+Target smooth 60fps UI on supported devices.
+Crash-free sessions and performance metrics monitored through Firebase.
+30. Security Requirements
+Firebase App Check enabled for production clients where supported.
+Strict Firestore Security Rules.
+Strict Storage Rules.
+Least-privilege custom claims/roles.
+Secrets only in Cloud Functions environment/secret management, never in Flutter source.
+Razorpay keys/secrets never exposed as trusted server secrets in the client.
+Admin actions audited.
+Rate limiting/abuse controls on callable/HTTP functions.
+OTP abuse controls and authentication throttling.
+PII and KYC access restricted.
+Secure deletion/retention policy for sensitive documents.
+31. Analytics Events
+Event
+Parameters
+app_open
+platform, version
+login_success
+method
+restaurant_view
+restaurantId
+search
+query
+menu_item_view
+restaurantId, itemId
+add_to_cart
+restaurantId, itemId, qty
+checkout_started
+cartValue
+coupon_applied
+couponCode
+payment_started
+orderId, method
+payment_success
+orderId, amount
+order_placed
+orderId, restaurantId, amount
+order_cancelled
+orderId, reason
+order_delivered
+orderId
+rating_submitted
+orderId, restaurantRating, riderRating
+support_ticket_created
+ticketId, category
+32. Testing & QA
+Unit tests for pricing, coupons, state transitions, permissions and utility logic.
+Widget tests for key Flutter components.
+Integration tests for authentication, cart, checkout and order flows.
+Cloud Function tests for trusted calculations and authorization.
+Firestore Security Rules tests.
+Payment sandbox tests including success, failure, cancellation and refund.
+Push notification tests on physical Android/iOS devices.
+Location and background behavior tests on supported devices.
+End-to-end test with customer + restaurant + rider + admin simultaneously.
+Regression suite before every production release.
+Store compliance testing for permissions, privacy and background location.
+33. Acceptance Criteria — MVP
+Customer can register/login and maintain a profile.
+Customer can set an address and discover approved restaurants.
+Customer can browse a restaurant menu and create a cart.
+Customer can apply a valid coupon and see a backend-authoritative total.
+Customer can place an online paid order through Razorpay.
+Restaurant receives and manages the order through accepted status transitions.
+Rider can receive/accept a delivery and update pickup/on-the-way/delivered states.
+Customer sees order status updates in near real time.
+Push notifications work for core order events.
+Admin can approve restaurants/riders and inspect orders.
+Admin can manage coupons, banners, commissions and operational settings.
+Payment state is verified server-side.
+Firestore and Storage security rules prevent unauthorized cross-role access.
+Core flows pass UAT on Android and iOS release builds.
+34. Development Roadmap — 18 Weeks
+Phase
+Weeks
+Deliverables
+Discovery & architecture
+1
+Final PRD, UI flow, Firebase projects, environments, design system
+Foundation
+2
+Flutter monorepo, auth, navigation, themes, CI/CD, Firebase setup
+Customer app core
+3–5
+Home, search, restaurant, menu, cart, addresses
+Restaurant app
+4–6
+Onboarding, menu, dashboard, order management
+Rider app
+5–7
+Onboarding, KYC, availability, delivery jobs, earnings
+Order backend
+6–8
+Firestore model, Cloud Functions, order state machine
+Payments
+8–9
+Razorpay, verification, refunds
+Real-time & notifications
+9–10
+FCM, listeners, rider location, assignment
+Admin dashboard
+10–12
+Users, restaurants, riders, orders, finance, settings
+Customer web
+11–13
+Public discovery, restaurant/menu, cart/checkout
+Reports/support/marketing
+13–14
+Coupons, banners, reports, tickets
+QA/UAT
+15–16
+Regression, security rules, device testing, UAT
+Launch hardening
+17
+Performance, analytics, crash monitoring, store assets
+Production launch
+18
+Store submission, hosting, monitoring, handover
+35. CI/CD & Repository Structure
+Use a monorepo with packages for shared models, theme, UI components, Firebase services and utilities.
+Separate app targets: customer_app, restaurant_app, rider_app, admin_web, customer_web.
+Use environment-specific Firebase configuration files and flavors.
+Pull requests require formatting, static analysis and automated tests.
+Staging builds are generated for UAT.
+Production builds require protected branch approval.
+Crashlytics and Analytics must be configured separately per environment where appropriate.
+Suggested repository layout: apps/customer, apps/restaurant, apps/rider, apps/admin, apps/web, packages/core, packages/models, packages/ui, packages/firebase, functions, docs.
+36. Store & Deployment Requirements
+Android: Google Play Console account owned by the business.
+iOS: Apple Developer account owned by the business.
+Web: Firebase Hosting on the client's Firebase project.
+Firebase billing/Blaze plan may be required for production Cloud Functions and scale.
+Google Maps billing account owned by the business.
+Razorpay merchant account owned by the business.
+FCM is part of Firebase but SMS/OTP delivery can incur provider costs depending on authentication method and region.
+Production credentials must be transferred to client-owned accounts before handover.
+37. Client Dependencies
+Final brand name, logo, colors and typography.
+Business registration and legal documents.
+Razorpay account and KYC.
+Google Cloud/Firebase billing account.
+Google Maps API billing and key restrictions.
+Play Console and Apple Developer accounts.
+FSSAI/business documentation requirements.
+Restaurant/rider onboarding policies.
+Commission and delivery fee rules.
+Cancellation/refund policy.
+Tax/GST rules as advised by the business's accountant/legal advisor.
+Support phone/email/WhatsApp details.
+Initial restaurant/menu/banner data.
+38. Third-Party Cost Responsibility
+Service
+Cost responsibility
+Notes
+Firebase
+Client
+Usage-based services may require Blaze billing
+Google Maps
+Client
+Maps/Places/Routes usage is billed by Google
+Razorpay
+Client
+Transaction/payment processing fees apply
+Apple Developer
+Client
+Annual developer account fee
+Google Play Console
+Client
+Developer account fee
+SMS/OTP provider
+Client if external
+Cost depends on provider/volume
+Domain
+Client
+Annual renewal
+Email provider
+Client if external
+Optional transactional email service
+WhatsApp Business API
+Client if used
+Meta/provider charges may apply
+39. Risks & Mitigations
+Risk
+Mitigation
+Firestore read cost grows rapidly
+Pagination, indexes, denormalized summaries, limited listeners
+Complex geospatial discovery
+Use geohash/location strategy and indexed queries; introduce search/geo service later if needed
+Razorpay callback spoofing
+Server-side signature verification + webhooks
+Duplicate orders/payments
+Idempotency keys and transactional state checks
+Rider tracking drains battery
+Movement-based throttling and operational intervals
+Store rejects background location
+Use minimum permissions and clear justification/policy
+Flutter Web SEO limitations
+Use SEO-focused public layer later if organic search becomes critical
+Fraud/abuse
+App Check, rules, server validation, rate limits, audit logs
+Firebase vendor dependence
+Keep domain/business logic modular and export/back up data regularly
+40. Backup, Monitoring & Disaster Recovery
+Enable Firestore backup/export strategy appropriate to production requirements.
+Maintain source-controlled Cloud Functions and Firebase configuration.
+Monitor Cloud Functions errors and latency.
+Monitor Crashlytics daily after launch.
+Review Firestore usage and billing alerts.
+Configure budget alerts in Google Cloud.
+Maintain rollback-capable app releases.
+Document recovery procedures for production incidents.
+Export finance/order data periodically for business continuity.
+41. Deliverables
+Five production-ready applications/surfaces.
+Flutter source code.
+Firebase project configuration and Cloud Functions source.
+Firestore schema and Security Rules.
+Firebase Storage rules and folder conventions.
+Cloud Functions documentation.
+Razorpay integration.
+Google Maps integration.
+Push notification setup.
+Admin dashboard.
+Customer website.
+Android release build/AAB.
+iOS release build/archive process.
+Web production deployment.
+Testing/UAT checklist and release notes.
+Technical handover documentation.
+42. Definition of Done
+Feature implemented in the correct app and role.
+UI matches approved design.
+Loading/error/empty states implemented.
+Firestore Security Rules reviewed.
+Cloud Function authorization verified where applicable.
+Analytics event added where defined.
+Crashlytics tested on mobile.
+Unit/widget/integration tests added for critical logic.
+UAT scenario passed.
+Documentation updated.
+Production configuration uses client-owned credentials.
+43. Recommended MVP vs Phase 2
+MVP
+Phase 2
+Phone OTP auth
+Advanced social login expansion
+Restaurant discovery/search
+Advanced AI recommendations
+Menu/cart/checkout
+Scheduled orders
+Razorpay + optional COD
+Wallet
+Basic coupons
+Loyalty/membership
+Core rider assignment
+Multi-order batching/route optimization
+Live tracking
+Advanced ETA prediction
+Ratings/reviews
+Review sentiment analytics
+Admin operations
+Advanced BI/data warehouse
+Basic support tickets
+Live chat/call center integration
+Basic reports
+Advanced restaurant analytics
+Flutter Web customer experience
+Dedicated SEO-rendered public catalog
+44. Final Architecture Decision
+The approved implementation direction for this PRD is Flutter + Dart on the client side and Firebase as the backend platform. The earlier React Native + Node.js + MongoDB architecture in the uploaded documents is replaced by this architecture. Firebase Cloud Functions act as the trusted server-side layer, Firestore is the primary database, Firebase Storage is the media/document store, FCM is the notification layer, and Firebase Authentication provides identity.
+This approach is intentionally optimized for a fast, maintainable MVP and small-to-medium initial production scale. The system should be built with clean domain boundaries so that high-scale components such as search, geospatial discovery, analytics or payout processing can later be moved to specialized services without rewriting the Flutter applications.
+45. Open Decisions Before Development
+Exact launch city/coverage area.
+COD availability.
+Commission formula.
+Delivery fee formula.
+Tax/GST calculation rules.
+Restaurant acceptance timeout.
+Rider assignment radius and retry policy.
+Cancellation/refund matrix.
+Minimum order value.
+Customer service model and support hours.
+Whether restaurant staff accounts are required in MVP.
+Whether WhatsApp support/order notifications are required.
+Whether customer website must support full checkout or only discovery/deep-link-to-app.
+Exact SEO expectations for the customer website.
+46. Sign-off
+This PRD should be treated as the product baseline for design, development, QA and client acceptance. Any feature not explicitly described here should be treated as a change request unless it is required to make a listed feature function correctly.
+Prepared by: Udaan Works
+Technology baseline: Flutter/Dart + Firebase + Google Maps Platform + Razorpay
+Status: Draft for Product/Technical Sign-off

@@ -1,0 +1,21 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Restaurant logos & menu images are public
+    match /restaurants/{allPaths=**} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+    
+    // Customer profile photos
+    match /profiles/{userId}/{allPaths=**} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.uid == userId;
+    }
+    
+    // KYC Documents (Restricted access)
+    match /kyc/{userId}/{allPaths=**} {
+      allow read, write: if request.auth != null && (request.auth.uid == userId || request.auth.token.role == 'admin');
+    }
+  }
+}

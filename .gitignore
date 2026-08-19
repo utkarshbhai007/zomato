@@ -1,0 +1,27 @@
+# Flutter / Dart
+.dart_tool/
+.build/
+.pub/
+.pub-cache/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+
+# Node / Cloud Functions
+node_modules/
+functions/lib/
+functions/node_modules/
+
+# Operating System
+.DS_Store
+Thumbs.db
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+
+# Firebase debug logs
+firebase-debug.log
+firebase-debug.*.log
