@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:core/core.dart';
 import 'package:models/models.dart';
 import 'package:ui/ui.dart';
+import 'package:firebase/firebase.dart';
 
-class OrderTrackingScreen extends StatelessWidget {
+class OrderTrackingScreen extends StatefulWidget {
   final OrderModel order;
   final Function(OrderStatus) onSimulateNextState;
 
@@ -14,12 +15,106 @@ class OrderTrackingScreen extends StatelessWidget {
   });
 
   @override
+  State<OrderTrackingScreen> createState() => _OrderTrackingScreenState();
+}
+
+class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
+  final ReviewRepository _reviewRepo = MockReviewRepository();
+  bool _hasReviewed = false;
+
+  void _showReviewDialog() {
+    double restRating = 5.0;
+    double riderRating = 5.0;
+    final commentController = TextEditingController();
+
+    showDialog(
+      context: context,
+      builder: (context) => StatefulBuilder(
+        builder: (context, setDialogState) => AlertDialog(
+          title: Text('Rate your order from ${widget.order.restaurantName}'),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text('Restaurant Rating (Food Quality)', style: AppTypography.titleMedium),
+                Row(
+                  children: List.generate(5, (index) {
+                    final star = index + 1;
+                    return IconButton(
+                      icon: Icon(
+                        star <= restRating ? Icons.star : Icons.star_border,
+                        color: AppColors.ratingGold,
+                      ),
+                      onPressed: () => setDialogState(() => restRating = star.toDouble()),
+                    );
+                  }),
+                ),
+                const SizedBox(height: 16),
+                const Text('Delivery Partner Rating', style: AppTypography.titleMedium),
+                Row(
+                  children: List.generate(5, (index) {
+                    final star = index + 1;
+                    return IconButton(
+                      icon: Icon(
+                        star <= riderRating ? Icons.star : Icons.star_border,
+                        color: AppColors.ratingGold,
+                      ),
+                      onPressed: () => setDialogState(() => riderRating = star.toDouble()),
+                    );
+                  }),
+                ),
+                const SizedBox(height: 16),
+                TextField(
+                  controller: commentController,
+                  decoration: const InputDecoration(
+                    hintText: 'Write a review about food taste & delivery service...',
+                  ),
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('CANCEL'),
+            ),
+            AppButton(
+              text: 'SUBMIT REVIEW',
+              width: 140,
+              onPressed: () async {
+                final res = await _reviewRepo.submitReview(
+                  orderId: widget.order.id,
+                  restaurantId: widget.order.restaurantId,
+                  riderId: widget.order.riderId,
+                  userId: 'user_demo',
+                  userName: 'Demo Customer',
+                  restaurantRating: restRating,
+                  riderRating: riderRating,
+                  comment: commentController.text,
+                );
+                if (res.isSuccess) {
+                  setState(() => _hasReviewed = true);
+                  Navigator.pop(context);
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('Thank you! Your ratings have been submitted.')),
+                  );
+                }
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final nextStates = order.status.allowedNextStates;
+    final nextStates = widget.order.status.allowedNextStates;
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('Track Order #${order.id.length > 6 ? order.id.substring(order.id.length - 6) : order.id}'),
+        title: Text('Track Order #${widget.order.id.length > 6 ? widget.order.id.substring(widget.order.id.length - 6) : widget.order.id}'),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
@@ -45,12 +140,12 @@ class OrderTrackingScreen extends StatelessWidget {
                             ),
                           ),
                         ),
-                        StatusChip.orderStatus(order.status),
+                        StatusChip.orderStatus(widget.order.status),
                       ],
                     ),
                     const SizedBox(height: 12),
                     Text(
-                      _getStatusDescription(order.status),
+                      _getStatusDescription(widget.order.status),
                       style: AppTypography.titleLarge,
                       textAlign: TextAlign.center,
                     ),
@@ -61,6 +156,38 @@ class OrderTrackingScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 20),
+
+            // Rate & Review CTA if delivered
+            if (widget.order.status == OrderStatus.delivered) ...[
+              Card(
+                color: AppColors.successGreen.withOpacity(0.12),
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Row(
+                    children: [
+                      const Icon(Icons.rate_review, color: AppColors.successGreen, size: 32),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Text('How was your food & delivery?', style: AppTypography.titleMedium),
+                            Text(_hasReviewed ? 'Review submitted. Thank you!' : 'Rate your experience to help us improve.', style: AppTypography.bodySmall),
+                          ],
+                        ),
+                      ),
+                      if (!_hasReviewed)
+                        AppButton(
+                          text: 'RATE NOW',
+                          width: 110,
+                          onPressed: _showReviewDialog,
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 20),
+            ],
 
             // Live Simulation Controls for testing workflow
             if (nextStates.isNotEmpty) ...[
@@ -74,7 +201,7 @@ class OrderTrackingScreen extends StatelessWidget {
                   child: AppButton(
                     text: 'Move to ${next.name}',
                     variant: AppButtonVariant.secondary,
-                    onPressed: () => onSimulateNextState(next),
+                    onPressed: () => widget.onSimulateNextState(next),
                   ),
                 )).toList(),
               ),
@@ -82,19 +209,19 @@ class OrderTrackingScreen extends StatelessWidget {
             ],
 
             // Restaurant info
-            Text(order.restaurantName, style: AppTypography.titleLarge),
-            Text('${order.items.length} items • ${CurrencyFormatter.formatMinor(order.grandTotalMinor)}', style: AppTypography.bodyMedium),
+            Text(widget.order.restaurantName, style: AppTypography.titleLarge),
+            Text('${widget.order.items.length} items • ${CurrencyFormatter.formatMinor(widget.order.grandTotalMinor)}', style: AppTypography.bodyMedium),
             const Divider(height: 32),
 
             // Order Timeline
             const Text('DELIVERY TIMELINE', style: AppTypography.titleMedium),
             const SizedBox(height: 12),
             _buildTimelineStep('Order Placed', 'Server verified order details', isDone: true),
-            _buildTimelineStep('Restaurant Accepted', 'Kitchen started preparing your food', isDone: _isAtLeast(order.status, OrderStatus.accepted)),
-            _buildTimelineStep('Food Preparing', 'Chef is cooking your fresh meal', isDone: _isAtLeast(order.status, OrderStatus.preparing)),
-            _buildTimelineStep('Ready for Pickup', 'Rider assigned & arriving at restaurant', isDone: _isAtLeast(order.status, OrderStatus.readyForPickup)),
-            _buildTimelineStep('Picked Up & On the Way', 'Rider is carrying your hot meal', isDone: _isAtLeast(order.status, OrderStatus.pickedUp)),
-            _buildTimelineStep('Delivered', 'Enjoy your meal!', isDone: order.status == OrderStatus.delivered),
+            _buildTimelineStep('Restaurant Accepted', 'Kitchen started preparing your food', isDone: _isAtLeast(widget.order.status, OrderStatus.accepted)),
+            _buildTimelineStep('Food Preparing', 'Chef is cooking your fresh meal', isDone: _isAtLeast(widget.order.status, OrderStatus.preparing)),
+            _buildTimelineStep('Ready for Pickup', 'Rider assigned & arriving at restaurant', isDone: _isAtLeast(widget.order.status, OrderStatus.readyForPickup)),
+            _buildTimelineStep('Picked Up & On the Way', 'Rider is carrying your hot meal', isDone: _isAtLeast(widget.order.status, OrderStatus.pickedUp)),
+            _buildTimelineStep('Delivered', 'Enjoy your meal!', isDone: widget.order.status == OrderStatus.delivered),
           ],
         ),
       ),
