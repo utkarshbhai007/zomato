@@ -14,3 +14,4 @@ export 'support_ticket_model.dart';
 export 'support_message_model.dart';
 export 'banner_model.dart';
 export 'wallet_model.dart';
+export 'notification_model.dart';
