@@ -25,6 +25,7 @@ class OrderModel {
   final PaymentMethod paymentMethod;
   final AddressModel deliveryAddress;
   final String? deliveryInstructions;
+  final DateTime? scheduledDeliveryTime;
   final DateTime createdAt;
   final String? cancellationReason;
   final String? razorpayOrderId;
@@ -53,6 +54,7 @@ class OrderModel {
     required this.paymentMethod,
     required this.deliveryAddress,
     this.deliveryInstructions,
+    this.scheduledDeliveryTime,
     required this.createdAt,
     this.cancellationReason,
     this.razorpayOrderId,
@@ -83,6 +85,7 @@ class OrderModel {
       'paymentMethod': paymentMethod.toValue(),
       'deliveryAddress': deliveryAddress.toJson(),
       'deliveryInstructions': deliveryInstructions,
+      'scheduledDeliveryTime': scheduledDeliveryTime?.toIso8601String(),
       'createdAt': createdAt.toIso8601String(),
       'cancellationReason': cancellationReason,
       'razorpayOrderId': razorpayOrderId,
@@ -117,6 +120,9 @@ class OrderModel {
       paymentMethod: PaymentMethod.fromValue(json['paymentMethod'] as String? ?? 'razorpay'),
       deliveryAddress: AddressModel.fromJson(json['deliveryAddress'] as Map<String, dynamic>),
       deliveryInstructions: json['deliveryInstructions'] as String?,
+      scheduledDeliveryTime: json['scheduledDeliveryTime'] != null
+          ? DateTime.parse(json['scheduledDeliveryTime'] as String)
+          : null,
       createdAt: json['createdAt'] != null
           ? DateTime.parse(json['createdAt'] as String)
           : DateTime.now(),

@@ -24,6 +24,15 @@ class _CartCheckoutScreenState extends State<CartCheckoutScreen> {
   bool _isPlacingOrder = false;
   int _appliedDiscountMinor = 5000; // ₹50 discount for WELCOME50
 
+  bool _isScheduled = false;
+  String _selectedSlot = 'Today 8:00 PM - 8:30 PM';
+  final List<String> _timeSlots = [
+    'Today 8:00 PM - 8:30 PM',
+    'Today 9:00 PM - 9:30 PM',
+    'Tomorrow 1:00 PM - 1:30 PM',
+    'Tomorrow 8:00 PM - 8:30 PM',
+  ];
+
   int get _subtotalMinor => widget.items.fold(0, (sum, i) => sum + i.itemTotalMinor);
   int get _deliveryFeeMinor => 4000; // ₹40.00
   int get _taxMinor => (((_subtotalMinor - _appliedDiscountMinor) * 0.05)).round(); // 5% GST
@@ -75,6 +84,7 @@ class _CartCheckoutScreenState extends State<CartCheckoutScreen> {
       paymentMethod: _paymentMethod,
       deliveryAddress: mockAddress,
       deliveryInstructions: _instructionsController.text,
+      scheduledDeliveryTime: _isScheduled ? DateTime.now().add(const Duration(hours: 3)) : null,
       createdAt: DateTime.now(),
       razorpayOrderId: 'rzp_order_mock_123',
     );
@@ -118,6 +128,48 @@ class _CartCheckoutScreenState extends State<CartCheckoutScreen> {
                           ],
                         ),
                       )),
+                  const Divider(height: 32),
+
+                  // Delivery Timing (Instant vs Scheduled)
+                  const Text('DELIVERY SCHEDULE', style: AppTypography.titleMedium),
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      ChoiceChip(
+                        label: const Text('Instant Delivery (25-35m)'),
+                        selected: !_isScheduled,
+                        selectedColor: AppColors.primary,
+                        labelStyle: TextStyle(color: !_isScheduled ? Colors.white : AppColors.textPrimary, fontWeight: FontWeight.bold),
+                        onSelected: (val) {
+                          if (val) setState(() => _isScheduled = false);
+                        },
+                      ),
+                      const SizedBox(width: 8),
+                      ChoiceChip(
+                        label: const Text('Schedule for Later 🕒'),
+                        selected: _isScheduled,
+                        selectedColor: AppColors.primary,
+                        labelStyle: TextStyle(color: _isScheduled ? Colors.white : AppColors.textPrimary, fontWeight: FontWeight.bold),
+                        onSelected: (val) {
+                          if (val) setState(() => _isScheduled = true);
+                        },
+                      ),
+                    ],
+                  ),
+                  if (_isScheduled) ...[
+                    const SizedBox(height: 12),
+                    DropdownButtonFormField<String>(
+                      value: _selectedSlot,
+                      decoration: const InputDecoration(
+                        labelText: 'Select Preferred Time Slot',
+                        prefixIcon: Icon(Icons.schedule),
+                      ),
+                      items: _timeSlots.map((slot) => DropdownMenuItem(value: slot, child: Text(slot))).toList(),
+                      onChanged: (val) {
+                        if (val != null) setState(() => _selectedSlot = val);
+                      },
+                    ),
+                  ],
                   const Divider(height: 32),
 
                   // Coupon Application
