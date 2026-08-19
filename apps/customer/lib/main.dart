@@ -6,6 +6,7 @@ import 'screens/home_screen.dart';
 import 'screens/restaurant_detail_screen.dart';
 import 'screens/cart_checkout_screen.dart';
 import 'screens/order_tracking_screen.dart';
+import 'screens/wallet_screen.dart';
 
 void main() {
   runApp(const CustomerApp());
@@ -137,11 +138,15 @@ class _MainNavigationWrapperState extends State<MainNavigationWrapper> {
                     }
                   },
                 ),
+
+          // Tab 3: Customer Wallet
+          const CustomerWalletScreen(),
         ],
       ),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _currentIndex,
         selectedItemColor: AppColors.primary,
+        type: BottomNavigationBarType.fixed,
         onTap: (index) {
           setState(() {
             _currentIndex = index;
@@ -159,6 +164,7 @@ class _MainNavigationWrapperState extends State<MainNavigationWrapper> {
             label: 'Cart',
           ),
           const BottomNavigationBarItem(icon: Icon(Icons.delivery_dining), label: 'Track Order'),
+          const BottomNavigationBarItem(icon: Icon(Icons.account_balance_wallet_outlined), label: 'Wallet'),
         ],
       ),
     );

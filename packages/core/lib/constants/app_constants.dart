@@ -27,6 +27,8 @@ class AppConstants {
   static const String collectionPayouts = 'payouts';
   static const String collectionSupportTickets = 'support_tickets';
   static const String collectionSupportMessages = 'support_messages';
+  static const String collectionWallets = 'wallets';
+  static const String collectionWalletTransactions = 'wallet_transactions';
   static const String collectionBanners = 'banners';
   static const String collectionNotifications = 'notifications';
   static const String collectionSettings = 'settings';
@@ -151,7 +153,8 @@ enum PaymentStatus {
 /// Supported payment methods
 enum PaymentMethod {
   razorpay,
-  cod;
+  cod,
+  wallet;
 
   String toValue() => name;
 

@@ -133,11 +133,13 @@ class _CartCheckoutScreenState extends State<CartCheckoutScreen> {
                         ),
                       ),
                       const SizedBox(width: 8),
-                      AppButton(
-                        text: 'APPLY',
+                      SizedBox(
                         width: 90,
-                        variant: AppButtonVariant.secondary,
-                        onPressed: _applyCoupon,
+                        child: AppButton(
+                          text: 'APPLY',
+                          variant: AppButtonVariant.secondary,
+                          onPressed: _applyCoupon,
+                        ),
                       ),
                     ],
                   ),
@@ -146,17 +148,27 @@ class _CartCheckoutScreenState extends State<CartCheckoutScreen> {
                   // Payment Method Selection
                   const Text('PAYMENT METHOD', style: AppTypography.titleMedium),
                   const SizedBox(height: 8),
-                  RadioListTile<PaymentMethod>(
-                    title: const Text('Razorpay (UPI / Cards / NetBanking)'),
-                    value: PaymentMethod.razorpay,
+                  RadioGroup<PaymentMethod>(
                     groupValue: _paymentMethod,
-                    onChanged: (val) => setState(() => _paymentMethod = val!),
-                  ),
-                  RadioListTile<PaymentMethod>(
-                    title: const Text('Cash on Delivery (COD)'),
-                    value: PaymentMethod.cod,
-                    groupValue: _paymentMethod,
-                    onChanged: (val) => setState(() => _paymentMethod = val!),
+                    onChanged: (val) {
+                      if (val != null) setState(() => _paymentMethod = val);
+                    },
+                    child: Column(
+                      children: [
+                        RadioListTile<PaymentMethod>(
+                          title: const Text('Razorpay (UPI / Cards / NetBanking)'),
+                          value: PaymentMethod.razorpay,
+                        ),
+                        RadioListTile<PaymentMethod>(
+                          title: const Text('Customer Wallet (Balance: ₹1,000.00)'),
+                          value: PaymentMethod.wallet,
+                        ),
+                        RadioListTile<PaymentMethod>(
+                          title: const Text('Cash on Delivery (COD)'),
+                          value: PaymentMethod.cod,
+                        ),
+                      ],
+                    ),
                   ),
                   const Divider(height: 32),
 

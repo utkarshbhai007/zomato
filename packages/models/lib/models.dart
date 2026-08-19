@@ -12,3 +12,4 @@ export 'coupon_model.dart';
 export 'review_model.dart';
 export 'support_ticket_model.dart';
 export 'banner_model.dart';
+export 'wallet_model.dart';
