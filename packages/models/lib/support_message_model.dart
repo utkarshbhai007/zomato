@@ -7,6 +7,7 @@ class SupportMessageModel {
   final String senderName;
   final UserRole senderRole;
   final String message;
+  final bool isInternalNote;
   final DateTime timestamp;
 
   const SupportMessageModel({
@@ -16,6 +17,7 @@ class SupportMessageModel {
     required this.senderName,
     required this.senderRole,
     required this.message,
+    this.isInternalNote = false,
     required this.timestamp,
   });
 
@@ -27,6 +29,7 @@ class SupportMessageModel {
       'senderName': senderName,
       'senderRole': senderRole.toValue(),
       'message': message,
+      'isInternalNote': isInternalNote,
       'timestamp': timestamp.toIso8601String(),
     };
   }
@@ -39,6 +42,7 @@ class SupportMessageModel {
       senderName: json['senderName'] as String? ?? 'User',
       senderRole: UserRole.fromValue(json['senderRole'] as String? ?? 'customer'),
       message: json['message'] as String? ?? '',
+      isInternalNote: json['isInternalNote'] as bool? ?? false,
       timestamp: json['timestamp'] != null
           ? DateTime.parse(json['timestamp'] as String)
           : DateTime.now(),

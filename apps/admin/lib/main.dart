@@ -3,6 +3,15 @@ import 'package:core/core.dart';
 import 'package:models/models.dart';
 import 'package:ui/ui.dart';
 import 'package:firebase/firebase.dart';
+import 'screens/dashboard/dashboard_overview_screen.dart';
+import 'screens/users/users_management_screen.dart';
+import 'screens/restaurants/restaurant_management_screen.dart';
+import 'screens/riders/rider_management_screen.dart';
+import 'screens/orders/order_operations_screen.dart';
+import 'screens/finance/finance_management_screen.dart';
+import 'screens/marketing/marketing_management_screen.dart';
+import 'screens/support/support_management_screen.dart';
+import 'screens/settings/settings_management_screen.dart';
 
 void main() {
   runApp(const AdminWebDashboard());
@@ -32,11 +41,13 @@ class AdminMainLayout extends StatefulWidget {
 class _AdminMainLayoutState extends State<AdminMainLayout> {
   int _selectedNavIndex = 0;
   final SupportRepository _supportRepo = MockSupportRepository();
+  final OrderRepository _orderRepo = FirestoreOrderRepository();
   final TextEditingController _agentReplyController = TextEditingController();
 
   List<SupportTicketModel> _tickets = [];
   SupportTicketModel? _selectedTicket;
   List<SupportMessageModel> _messages = [];
+  List<OrderModel> _liveOrders = [];
 
   final List<RestaurantModel> _pendingRestaurants = [
     const RestaurantModel(
@@ -55,6 +66,22 @@ class _AdminMainLayoutState extends State<AdminMainLayout> {
     ),
   ];
 
+  final List<RiderModel> _pendingRiders = [
+    const RiderModel(
+      uid: 'rider_pending_1',
+      name: 'Vikram Singh',
+      phone: '+919876543299',
+      vehicleType: 'EV Scooter (Ather 450X)',
+      vehicleNumber: 'KA-03-HA-4512',
+      licenseNumber: 'KA0320200012345',
+      status: RiderStatus.pendingKyc,
+      currentLat: 12.9716,
+      currentLng: 77.5946,
+      rating: 5.0,
+      totalDeliveries: 0,
+    ),
+  ];
+
   final List<CouponModel> _coupons = [
     CouponModel(
       id: 'c1',
@@ -65,12 +92,33 @@ class _AdminMainLayoutState extends State<AdminMainLayout> {
       validFrom: DateTime.now().subtract(const Duration(days: 5)),
       validUntil: DateTime.now().add(const Duration(days: 30)),
     ),
+    CouponModel(
+      id: 'c2',
+      code: 'ZOMATO100',
+      type: CouponType.flat,
+      value: 10000,
+      minOrderValueMinor: 30000,
+      validFrom: DateTime.now().subtract(const Duration(days: 2)),
+      validUntil: DateTime.now().add(const Duration(days: 45)),
+    ),
   ];
+
+  double _commissionRate = 15.0;
+  double _deliveryFee = 40.0;
+  bool _maintenanceMode = false;
 
   @override
   void initState() {
     super.initState();
     _loadTickets();
+    _loadLiveOrders();
+  }
+
+  Future<void> _loadLiveOrders() async {
+    final res = await _orderRepo.getCustomerOrders('user_demo');
+    if (res.isSuccess) {
+      setState(() => _liveOrders = res.successOrNull!);
+    }
   }
 
   Future<void> _loadTickets() async {
@@ -100,8 +148,8 @@ class _AdminMainLayoutState extends State<AdminMainLayout> {
 
     final res = await _supportRepo.sendMessage(
       ticketId: _selectedTicket!.id,
-      senderId: 'agent_1',
-      senderName: 'Support Agent Priya',
+      senderId: 'agent_admin',
+      senderName: 'Zomato Operations Lead',
       senderRole: UserRole.supportAgent,
       message: text,
     );
@@ -111,240 +159,139 @@ class _AdminMainLayoutState extends State<AdminMainLayout> {
     }
   }
 
+  void _showAddCouponDialog() {
+    final codeCtrl = TextEditingController();
+    final valueCtrl = TextEditingController();
+    final minValCtrl = TextEditingController(text: '200');
+
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Create Promotional Coupon'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextField(
+              controller: codeCtrl,
+              textCapitalization: TextCapitalization.characters,
+              decoration: const InputDecoration(labelText: 'Coupon Code *', hintText: 'e.g. FESTIVE20'),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: valueCtrl,
+              keyboardType: TextInputType.number,
+              decoration: const InputDecoration(labelText: 'Discount Value (₹) *', hintText: 'e.g. 50'),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: minValCtrl,
+              keyboardType: TextInputType.number,
+              decoration: const InputDecoration(labelText: 'Min Order Value (₹)', hintText: 'e.g. 200'),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('CANCEL')),
+          ElevatedButton(
+            onPressed: () {
+              if (codeCtrl.text.isNotEmpty && valueCtrl.text.isNotEmpty) {
+                final val = double.tryParse(valueCtrl.text) ?? 50.0;
+                final minVal = double.tryParse(minValCtrl.text) ?? 200.0;
+                setState(() {
+                  _coupons.add(CouponModel(
+                    id: 'c_${DateTime.now().millisecondsSinceEpoch}',
+                    code: codeCtrl.text.trim().toUpperCase(),
+                    type: CouponType.flat,
+                    value: (val * 100).round(),
+                    minOrderValueMinor: (minVal * 100).round(),
+                    validFrom: DateTime.now(),
+                    validUntil: DateTime.now().add(const Duration(days: 30)),
+                  ));
+                });
+                Navigator.pop(ctx);
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text('Coupon "${codeCtrl.text.toUpperCase()}" created & live!')),
+                );
+              }
+            },
+            child: const Text('CREATE COUPON'),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Row(
         children: [
-          // Sidebar Web Navigation
+          // Sidebar
           NavigationRail(
             selectedIndex: _selectedNavIndex,
-            onDestinationSelected: (index) => setState(() => _selectedNavIndex = index),
-            labelType: NavigationRailLabelType.all,
-            leading: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 20),
-              child: Column(
+            onDestinationSelected: (i) => setState(() => _selectedNavIndex = i),
+            extended: MediaQuery.of(context).size.width > 900,
+            leading: const Padding(
+              padding: EdgeInsets.symmetric(vertical: 20),
+              child: Row(
                 children: [
-                  const Icon(Icons.delivery_dining, size: 36, color: AppColors.primary),
-                  const SizedBox(height: 4),
-                  Text('ADMIN', style: AppTypography.bodySmall.copyWith(fontWeight: FontWeight.bold)),
+                  Icon(Icons.fastfood, color: AppColors.primary, size: 28),
+                  SizedBox(width: 8),
+                  Text('Zomato Admin', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: AppColors.primary)),
                 ],
               ),
             ),
             destinations: const [
-              NavigationRailDestination(icon: Icon(Icons.dashboard), label: Text('Overview')),
-              NavigationRailDestination(icon: Icon(Icons.storefront), label: Text('Approvals')),
-              NavigationRailDestination(icon: Icon(Icons.confirmation_number), label: Text('Coupons')),
-              NavigationRailDestination(icon: Icon(Icons.support_agent), label: Text('Support')),
-              NavigationRailDestination(icon: Icon(Icons.settings), label: Text('Settings')),
+              NavigationRailDestination(icon: Icon(Icons.dashboard_outlined), label: Text('Dashboard KPIs')),
+              NavigationRailDestination(icon: Icon(Icons.people_alt_outlined), label: Text('User Management')),
+              NavigationRailDestination(icon: Icon(Icons.store_mall_directory_outlined), label: Text('Restaurants KYC')),
+              NavigationRailDestination(icon: Icon(Icons.two_wheeler_outlined), label: Text('Riders KYC')),
+              NavigationRailDestination(icon: Icon(Icons.receipt_long_outlined), label: Text('Order Operations')),
+              NavigationRailDestination(icon: Icon(Icons.account_balance_outlined), label: Text('Finance & Settlements')),
+              NavigationRailDestination(icon: Icon(Icons.local_offer_outlined), label: Text('Coupons & Banners')),
+              NavigationRailDestination(icon: Icon(Icons.support_agent_outlined), label: Text('Support Tickets')),
+              NavigationRailDestination(icon: Icon(Icons.settings_outlined), label: Text('Platform Settings')),
             ],
           ),
           const VerticalDivider(thickness: 1, width: 1),
 
-          // Main Web Content Panel
+          // Main Content
           Expanded(
             child: Padding(
               padding: const EdgeInsets.all(24),
               child: IndexedStack(
                 index: _selectedNavIndex,
                 children: [
-                  // Tab 0: Overview Dashboard
-                  SingleChildScrollView(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Text('PLATFORM PERFORMANCE OVERVIEW', style: AppTypography.displayLarge),
-                        const SizedBox(height: 20),
-                        Wrap(
-                          spacing: 16,
-                          runSpacing: 16,
-                          children: [
-                            SizedBox(width: 260, child: _buildMetricCard('Gross Merchandise Value (GMV)', '₹1,24,500.00', Icons.payments, AppColors.infoBlue)),
-                            SizedBox(width: 260, child: _buildMetricCard('Platform Commission (15%)', '₹18,675.00', Icons.account_balance, AppColors.successGreen)),
-                            SizedBox(width: 260, child: _buildMetricCard('Total Orders Today', '428 Orders', Icons.shopping_bag, AppColors.warningOrange)),
-                            SizedBox(width: 260, child: _buildMetricCard('Active Merchants / Riders', '45 / 32', Icons.two_wheeler, AppColors.primary)),
-                          ],
-                        ),
-                      ],
-                    ),
+                  // Tab 0: Executive Dashboard Overview
+                  DashboardOverviewScreen(
+                    onNavigateToRestaurants: () => setState(() => _selectedNavIndex = 2),
+                    onNavigateToRiders: () => setState(() => _selectedNavIndex = 3),
+                    onNavigateToOrders: () => setState(() => _selectedNavIndex = 4),
                   ),
 
-                  // Tab 1: Restaurant Approvals
-                  ListView(
-                    children: [
-                      const Text('MERCHANT & RIDER APPROVALS', style: AppTypography.displayLarge),
-                      const SizedBox(height: 16),
-                      if (_pendingRestaurants.isEmpty)
-                        const EmptyStateWidget(
-                          title: 'No Pending Approvals',
-                          description: 'All submitted merchant KYC applications have been reviewed.',
-                        )
-                      else
-                        ..._pendingRestaurants.map((rest) => Card(
-                              child: ListTile(
-                                leading: const Icon(Icons.store, color: AppColors.primary),
-                                title: Text(rest.name, style: AppTypography.titleMedium),
-                                subtitle: Text('${rest.address} • FSSAI: ${rest.fssaiLicense}'),
-                                trailing: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    ElevatedButton(
-                                      style: ElevatedButton.styleFrom(backgroundColor: AppColors.successGreen),
-                                      onPressed: () {
-                                        setState(() => _pendingRestaurants.remove(rest));
-                                        ScaffoldMessenger.of(context).showSnackBar(
-                                          SnackBar(content: Text('Approved ${rest.name}')),
-                                        );
-                                      },
-                                      child: const Text('APPROVE'),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            )),
-                    ],
-                  ),
+                  // Tab 1: User Management
+                  const UsersManagementScreen(),
 
-                  // Tab 2: Coupons Management
-                  ListView(
-                    children: [
-                      const Text('MARKETING & COUPONS', style: AppTypography.displayLarge),
-                      const SizedBox(height: 16),
-                      ..._coupons.map((c) => Card(
-                            child: ListTile(
-                              leading: const Icon(Icons.local_offer, color: AppColors.primary),
-                              title: Text('Code: ${c.code}', style: AppTypography.titleMedium),
-                              subtitle: Text('Flat ₹${c.value / 100} off on orders above ₹${c.minOrderValueMinor / 100}'),
-                              trailing: StatusChip(
-                                label: c.isValid ? 'ACTIVE' : 'EXPIRED',
-                                backgroundColor: AppColors.successGreen.withOpacity(0.15),
-                                textColor: AppColors.successGreen,
-                              ),
-                            ),
-                          )),
-                    ],
-                  ),
+                  // Tab 2: Restaurant Management & KYC
+                  const RestaurantManagementScreen(),
 
-                  // Tab 3: Support Chat & Ticket Inbox
-                  Row(
-                    children: [
-                      // Ticket Inbox List
-                      SizedBox(
-                        width: 320,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text('SUPPORT TICKETS', style: AppTypography.titleLarge),
-                            const SizedBox(height: 12),
-                            Expanded(
-                              child: ListView(
-                                children: _tickets.map((ticket) => Card(
-                                  color: _selectedTicket?.id == ticket.id ? AppColors.primaryLight : null,
-                                  child: ListTile(
-                                    title: Text(ticket.subject, style: AppTypography.titleMedium),
-                                    subtitle: Text('Order #${ticket.orderId ?? 'General'}'),
-                                    onTap: () {
-                                      setState(() => _selectedTicket = ticket);
-                                      _loadMessages(ticket.id);
-                                    },
-                                  ),
-                                )).toList(),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const VerticalDivider(width: 32),
+                  // Tab 3: Rider Fleet Management & KYC
+                  const RiderManagementScreen(),
 
-                      // Live Agent Chat Panel
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              _selectedTicket != null ? 'Ticket #${_selectedTicket!.id} - ${_selectedTicket!.subject}' : 'Select a ticket',
-                              style: AppTypography.titleLarge,
-                            ),
-                            const SizedBox(height: 12),
-                            Expanded(
-                              child: ListView.builder(
-                                itemCount: _messages.length,
-                                itemBuilder: (context, index) {
-                                  final m = _messages[index];
-                                  final isAgent = m.senderRole == UserRole.supportAgent;
-                                  return Align(
-                                    alignment: isAgent ? Alignment.centerRight : Alignment.centerLeft,
-                                    child: Container(
-                                      margin: const EdgeInsets.only(bottom: 8),
-                                      padding: const EdgeInsets.all(12),
-                                      decoration: BoxDecoration(
-                                        color: isAgent ? AppColors.primary : AppColors.surfaceLight,
-                                        borderRadius: BorderRadius.circular(8),
-                                      ),
-                                      child: Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
-                                        children: [
-                                          Text(m.senderName, style: TextStyle(color: isAgent ? Colors.white70 : AppColors.primary, fontWeight: FontWeight.bold, fontSize: 11)),
-                                          Text(m.message, style: TextStyle(color: isAgent ? Colors.white : AppColors.textPrimary)),
-                                        ],
-                                      ),
-                                    ),
-                                  );
-                                },
-                              ),
-                            ),
-                            Row(
-                              children: [
-                                Expanded(
-                                  child: TextField(
-                                    controller: _agentReplyController,
-                                    decoration: const InputDecoration(hintText: 'Type official agent reply...'),
-                                  ),
-                                ),
-                                const SizedBox(width: 8),
-                                AppButton(
-                                  text: 'REPLY',
-                                  width: 90,
-                                  onPressed: _sendAgentReply,
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
+                  // Tab 4: Global Order Operations & Dispatch
+                  const OrderOperationsScreen(),
 
-                  // Tab 4: System Settings
-                  const SingleChildScrollView(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text('PLATFORM CONFIGURATION', style: AppTypography.displayLarge),
-                        SizedBox(height: 20),
-                        Card(
-                          child: Padding(
-                            padding: EdgeInsets.all(20),
-                            child: Column(
-                              children: [
-                                ListTile(
-                                  title: Text('Default Restaurant Commission Rate'),
-                                  subtitle: Text('Current: 15%'),
-                                  trailing: Icon(Icons.edit),
-                                ),
-                                Divider(),
-                                ListTile(
-                                  title: Text('Standard Delivery Fee Base Rate'),
-                                  subtitle: Text('Current: ₹40.00'),
-                                  trailing: Icon(Icons.edit),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+                  // Tab 5: Finance & Settlements Ledger
+                  const FinanceManagementScreen(),
+
+                  // Tab 6: Marketing, Coupons & Promotional Banners
+                  const MarketingManagementScreen(),
+
+                  // Tab 7: Support Desk & Omnichannel Disputes
+                  const SupportManagementScreen(),
+
+                  // Tab 8: Platform Settings & Global Configurations
+                  const SettingsManagementScreen(),
                 ],
               ),
             ),

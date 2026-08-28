@@ -1,0 +1,44 @@
+[
+  {
+    "section": "Admin Dashboard",
+    "item": "Page Load & Visual Rendering",
+    "status": "PASS",
+    "details": "Admin dashboard loaded successfully (Title: \"Admin Web Dashboard\")",
+    "screenshot": "01_admin_dashboard_home.png"
+  },
+  {
+    "section": "Admin Dashboard",
+    "item": "Flutter Engine Bootstrap",
+    "status": "PASS",
+    "details": "Flutter engine initialized glass-pane & semantics",
+    "screenshot": "01_admin_dashboard_home.png"
+  },
+  {
+    "section": "Customer Website",
+    "item": "Landing Page & Restaurant Discovery",
+    "status": "PASS",
+    "details": "Customer ordering portal rendered responsive hero, categories & restaurant catalog",
+    "screenshot": "02_customer_website_home.png"
+  },
+  {
+    "section": "Customer Mobile App",
+    "item": "Mobile UI & Discovery Layout",
+    "status": "PASS",
+    "details": "Mobile customer app initialized with search, food categories, and restaurant cards",
+    "screenshot": "03_customer_mobile_home.png"
+  },
+  {
+    "section": "Restaurant Partner App",
+    "item": "Merchant Portal & Dashboard",
+    "status": "PASS",
+    "details": "Restaurant app loaded with order pipeline, toggle switches, and kitchen tabs",
+    "screenshot": "04_restaurant_partner_home.png"
+  },
+  {
+    "section": "Rider Partner App",
+    "item": "Courier Fleet & Duty Interface",
+    "status": "PASS",
+    "details": "Rider app loaded with online/offline toggle, active delivery queue, and earnings summary",
+    "screenshot": "05_rider_partner_home.png"
+  }
+]

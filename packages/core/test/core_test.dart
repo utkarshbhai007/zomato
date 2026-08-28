@@ -45,7 +45,7 @@ void main() {
       );
       expect(
         OrderStatus.onTheWay.allowedNextStates,
-        equals([OrderStatus.delivered]),
+        equals([OrderStatus.delivered, OrderStatus.deliveryIssue]),
       );
       expect(OrderStatus.closed.allowedNextStates, isEmpty);
     });

@@ -11,6 +11,8 @@ class AppButton extends StatelessWidget {
   final IconData? icon;
   final AppButtonVariant variant;
   final double? width;
+  final Color? backgroundColor;
+  final Color? foregroundColor;
 
   const AppButton({
     super.key,
@@ -20,6 +22,8 @@ class AppButton extends StatelessWidget {
     this.icon,
     this.variant = AppButtonVariant.primary,
     this.width,
+    this.backgroundColor,
+    this.foregroundColor,
   });
 
   @override
@@ -30,17 +34,17 @@ class AppButton extends StatelessWidget {
 
     switch (variant) {
       case AppButtonVariant.primary:
-        bg = AppColors.primary;
-        fg = AppColors.textOnPrimary;
+        bg = backgroundColor ?? AppColors.primary;
+        fg = foregroundColor ?? AppColors.textOnPrimary;
         break;
       case AppButtonVariant.secondary:
-        bg = AppColors.primaryLight;
-        fg = AppColors.primary;
+        bg = backgroundColor ?? AppColors.primaryLight;
+        fg = foregroundColor ?? AppColors.primary;
         break;
       case AppButtonVariant.outline:
-        bg = Colors.transparent;
-        fg = AppColors.primary;
-        border = const BorderSide(color: AppColors.primary, width: 1.5);
+        bg = backgroundColor ?? Colors.transparent;
+        fg = foregroundColor ?? AppColors.primary;
+        border = BorderSide(color: foregroundColor ?? AppColors.primary, width: 1.5);
         break;
     }
 

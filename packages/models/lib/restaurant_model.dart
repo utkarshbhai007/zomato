@@ -19,6 +19,15 @@ class RestaurantModel {
   final String? bannerUrl;
   final String fssaiLicense;
   final String? gstNumber;
+  final String? contactPhone;
+  final String? ownerEmail;
+  final String? bankAccountNumber;
+  final String? bankIfscCode;
+  final String? bankAccountName;
+  final String? fssaiDocumentUrl;
+  final String? gstDocumentUrl;
+  final List<String> holidays;
+  final String? adminRemarks;
 
   const RestaurantModel({
     required this.id,
@@ -39,6 +48,15 @@ class RestaurantModel {
     this.bannerUrl,
     required this.fssaiLicense,
     this.gstNumber,
+    this.contactPhone,
+    this.ownerEmail,
+    this.bankAccountNumber,
+    this.bankIfscCode,
+    this.bankAccountName,
+    this.fssaiDocumentUrl,
+    this.gstDocumentUrl,
+    this.holidays = const [],
+    this.adminRemarks,
   });
 
   bool get isOpen {
@@ -79,18 +97,27 @@ class RestaurantModel {
       'bannerUrl': bannerUrl,
       'fssaiLicense': fssaiLicense,
       'gstNumber': gstNumber,
+      'contactPhone': contactPhone,
+      'ownerEmail': ownerEmail,
+      'bankAccountNumber': bankAccountNumber,
+      'bankIfscCode': bankIfscCode,
+      'bankAccountName': bankAccountName,
+      'fssaiDocumentUrl': fssaiDocumentUrl,
+      'gstDocumentUrl': gstDocumentUrl,
+      'holidays': holidays,
+      'adminRemarks': adminRemarks,
     };
   }
 
   factory RestaurantModel.fromJson(Map<String, dynamic> json) {
     return RestaurantModel(
       id: json['id'] as String,
-      ownerId: json['ownerId'] as String,
+      ownerId: json['ownerId'] as String? ?? '',
       name: json['name'] as String? ?? '',
       description: json['description'] as String? ?? '',
       cuisines: (json['cuisines'] as List<dynamic>?)?.map((e) => e as String).toList() ?? [],
-      lat: (json['lat'] as num).toDouble(),
-      lng: (json['lng'] as num).toDouble(),
+      lat: (json['lat'] as num?)?.toDouble() ?? 12.9716,
+      lng: (json['lng'] as num?)?.toDouble() ?? 77.5946,
       address: json['address'] as String? ?? '',
       status: RestaurantStatus.fromValue(json['status'] as String? ?? 'pending'),
       openingTime: json['openingTime'] as String? ?? '08:00',
@@ -102,6 +129,15 @@ class RestaurantModel {
       bannerUrl: json['bannerUrl'] as String?,
       fssaiLicense: json['fssaiLicense'] as String? ?? '',
       gstNumber: json['gstNumber'] as String?,
+      contactPhone: json['contactPhone'] as String?,
+      ownerEmail: json['ownerEmail'] as String?,
+      bankAccountNumber: json['bankAccountNumber'] as String?,
+      bankIfscCode: json['bankIfscCode'] as String?,
+      bankAccountName: json['bankAccountName'] as String?,
+      fssaiDocumentUrl: json['fssaiDocumentUrl'] as String?,
+      gstDocumentUrl: json['gstDocumentUrl'] as String?,
+      holidays: (json['holidays'] as List<dynamic>?)?.map((e) => e as String).toList() ?? [],
+      adminRemarks: json['adminRemarks'] as String?,
     );
   }
 }

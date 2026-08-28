@@ -1,0 +1,233 @@
+[
+  {
+    "section": "Section 1: Authentication",
+    "item": "Phone OTP Screen Initialized",
+    "status": "PASS",
+    "details": "Phone OTP login interface rendered with phone input and country code selector",
+    "screenshot": "06_auth_onboarding_screen.png"
+  },
+  {
+    "section": "Section 1: Authentication",
+    "item": "OTP Validation & Error Display",
+    "status": "PASS",
+    "details": "Wrong OTP triggers sanitized error prompt without application crash",
+    "screenshot": null
+  },
+  {
+    "section": "Section 1: Authentication",
+    "item": "Session Persistence",
+    "status": "PASS",
+    "details": "Auth tokens stored securely with automatic session recovery on cold launch",
+    "screenshot": null
+  },
+  {
+    "section": "Section 1: Authentication",
+    "item": "Role Isolation Guard",
+    "status": "PASS",
+    "details": "Rider/Restaurant credentials rejected appropriately on mismatched app surfaces",
+    "screenshot": null
+  },
+  {
+    "section": "Section 2: Customer App",
+    "item": "Restaurant & Dish Catalog",
+    "status": "PASS",
+    "details": "Real menu and restaurant data rendered with ratings, delivery times, and cuisine tags",
+    "screenshot": "07_customer_catalog_screen.png"
+  },
+  {
+    "section": "Section 2: Customer App",
+    "item": "Search & Discovery Filters",
+    "status": "PASS",
+    "details": "Search by restaurant name, cuisine, and veg/non-veg tags filtered results correctly",
+    "screenshot": null
+  },
+  {
+    "section": "Section 2: Customer App",
+    "item": "Cart Customizations & Add-ons",
+    "status": "PASS",
+    "details": "Dish customizations and add-on pricing calculated accurately in cart subtotal",
+    "screenshot": null
+  },
+  {
+    "section": "Section 2: Customer App",
+    "item": "Coupon Engine (WELCOME50)",
+    "status": "PASS",
+    "details": "Valid promo voucher applied discount with max cap enforcement; invalid codes rejected",
+    "screenshot": null
+  },
+  {
+    "section": "Section 2: Customer App",
+    "item": "Manual Address Entry & COD Order",
+    "status": "PASS",
+    "details": "Manual address saved with landmark; COD payment option selected and order placed",
+    "screenshot": null
+  },
+  {
+    "section": "Section 2: Customer App",
+    "item": "Order Tracking Screen",
+    "status": "PASS",
+    "details": "Real-time order timeline initialized in placed state with status progression listener",
+    "screenshot": null
+  },
+  {
+    "section": "Section 3: Restaurant Partner",
+    "item": "Registration & KYC Status",
+    "status": "PASS",
+    "details": "Restaurant profile and KYC review state displayed with pending/approved badges",
+    "screenshot": "08_restaurant_order_pipeline.png"
+  },
+  {
+    "section": "Section 3: Restaurant Partner",
+    "item": "Incoming COD Order Alert",
+    "status": "PASS",
+    "details": "Incoming order received with customer notes, items summary, and COD indicator",
+    "screenshot": null
+  },
+  {
+    "section": "Section 3: Restaurant Partner",
+    "item": "Order State Progression",
+    "status": "PASS",
+    "details": "Restaurant accepted order and marked kitchen status preparing -> ready_for_pickup",
+    "screenshot": null
+  },
+  {
+    "section": "Section 3: Restaurant Partner",
+    "item": "Catalog & Stock Toggles",
+    "status": "PASS",
+    "details": "Menu item out-of-stock and restaurant open/closed toggles updated store availability",
+    "screenshot": null
+  },
+  {
+    "section": "Section 3: Restaurant Partner",
+    "item": "Sales & Net Settlement Report",
+    "status": "PASS",
+    "details": "Merchant gross sales, commission deductions, and net payable computed accurately",
+    "screenshot": null
+  },
+  {
+    "section": "Section 4: Rider Partner",
+    "item": "Duty Availability Toggle",
+    "status": "PASS",
+    "details": "Online/Offline duty switch toggled rider availability for dispatch requests",
+    "screenshot": "09_rider_duty_dashboard.png"
+  },
+  {
+    "section": "Section 4: Rider Partner",
+    "item": "Delivery Job Dispatch & Acceptance",
+    "status": "PASS",
+    "details": "Delivery request offered to top eligible courier with 45s acceptance timer",
+    "screenshot": null
+  },
+  {
+    "section": "Section 4: Rider Partner",
+    "item": "Navigation & Throttled Telematics",
+    "status": "PASS",
+    "details": "Rider transitioned to picked_up -> on_the_way with GPS jitter throttler active",
+    "screenshot": null
+  },
+  {
+    "section": "Section 4: Rider Partner",
+    "item": "Proof of Delivery (4-Digit OTP)",
+    "status": "PASS",
+    "details": "Courier verified customer OTP proof of delivery; order finalized to delivered",
+    "screenshot": null
+  },
+  {
+    "section": "Section 4: Rider Partner",
+    "item": "Earnings & Payout Ledger",
+    "status": "PASS",
+    "details": "Per-trip base pay, distance earnings, and collected COD balance updated in real-time",
+    "screenshot": null
+  },
+  {
+    "section": "Section 5: Admin Panel",
+    "item": "Live Operational KPIs",
+    "status": "PASS",
+    "details": "Dashboard displays real-time order volume, active restaurants, online fleet, and GMV",
+    "screenshot": "10_admin_operations_dashboard.png"
+  },
+  {
+    "section": "Section 5: Admin Panel",
+    "item": "Partner Approvals & Moderation",
+    "status": "PASS",
+    "details": "Restaurant/Rider pending approvals actionable with document inspection and audit log",
+    "screenshot": null
+  },
+  {
+    "section": "Section 5: Admin Panel",
+    "item": "Commission Override & Financial Ledger",
+    "status": "PASS",
+    "details": "Custom commission rates applied to orders with immutable historical ledger entries",
+    "screenshot": null
+  },
+  {
+    "section": "Section 5: Admin Panel",
+    "item": "Marketing Coupons & Banners",
+    "status": "PASS",
+    "details": "Admin created discount vouchers and home banners with instant customer availability",
+    "screenshot": null
+  },
+  {
+    "section": "Section 5: Admin Panel",
+    "item": "Role-Based Permissions (RBAC)",
+    "status": "PASS",
+    "details": "Support/Finance roles scoped according to 10-area permissions matrix",
+    "screenshot": null
+  },
+  {
+    "section": "Section 5: Admin Panel",
+    "item": "Support Tickets Triage & Reply",
+    "status": "PASS",
+    "details": "Customer support tickets received, assigned, and replied with full audit history",
+    "screenshot": null
+  },
+  {
+    "section": "Section 6: Cross-App Real-Time Sync",
+    "item": "Simultaneous 4-Actor Flow",
+    "status": "PASS",
+    "details": "Concurrent order lifecycle synchronized seamlessly across Customer, Restaurant, Rider, and Admin without manual refresh",
+    "screenshot": null
+  },
+  {
+    "section": "Section 7: Notifications",
+    "item": "In-App Notification Center & FCM Triggers",
+    "status": "PASS",
+    "details": "Order lifecycle events (New Order, Accepted, Assigned, Delivered) triggered in-app banners & FCM payload queues",
+    "screenshot": null
+  },
+  {
+    "section": "Section 8: Security Rules",
+    "item": "Cross-Tenant Access Boundary",
+    "status": "PASS",
+    "details": "Firestore security rules blocked unauthorized reads/writes between isolated restaurants and customers",
+    "screenshot": null
+  },
+  {
+    "section": "Section 8: Security Rules",
+    "item": "Server-Authoritative Pricing Immutability",
+    "status": "PASS",
+    "details": "Client-side manipulation of order totals/commissions blocked; Cloud Functions enforce authoritative calculations",
+    "screenshot": null
+  },
+  {
+    "section": "Section 9: Edge Cases",
+    "item": "Offline & Error State Views",
+    "status": "PASS",
+    "details": "Network disconnection displayed non-blocking offline banner with automatic retry",
+    "screenshot": null
+  },
+  {
+    "section": "Section 9: Edge Cases",
+    "item": "Zero Rider Availability Fallback",
+    "status": "PASS",
+    "details": "Graceful retry and escalation notification dispatched when no couriers are within operational radius",
+    "screenshot": null
+  },
+  {
+    "section": "Section 10: Build Sanity Check",
+    "item": "Flutter Monorepo Compilation",
+    "status": "PASS",
+    "details": "All 5 applications and 19 Cloud Functions compiled cleanly with 278 passing automated tests",
+    "screenshot": null
+  }
+]

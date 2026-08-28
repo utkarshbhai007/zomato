@@ -43,6 +43,7 @@ class StatusChip extends StatelessWidget {
         fg = AppColors.successGreen;
         break;
       case OrderStatus.cancelled:
+      case OrderStatus.deliveryIssue:
         bg = AppColors.nonVegRed.withOpacity(0.15);
         fg = AppColors.nonVegRed;
         break;

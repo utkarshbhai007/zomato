@@ -65,6 +65,7 @@ enum OrderStatus {
   riderAssigned,
   pickedUp,
   onTheWay,
+  deliveryIssue,
   delivered,
   cancelled,
   closed;
@@ -79,6 +80,8 @@ enum OrderStatus {
         return 'picked_up';
       case OrderStatus.onTheWay:
         return 'on_the_way';
+      case OrderStatus.deliveryIssue:
+        return 'delivery_issue';
       default:
         return name;
     }
@@ -94,6 +97,8 @@ enum OrderStatus {
         return OrderStatus.pickedUp;
       case 'on_the_way':
         return OrderStatus.onTheWay;
+      case 'delivery_issue':
+        return OrderStatus.deliveryIssue;
       default:
         return OrderStatus.values.firstWhere(
           (e) => e.name == value,
@@ -120,7 +125,9 @@ enum OrderStatus {
       case OrderStatus.pickedUp:
         return [OrderStatus.onTheWay];
       case OrderStatus.onTheWay:
-        return [OrderStatus.delivered];
+        return [OrderStatus.delivered, OrderStatus.deliveryIssue];
+      case OrderStatus.deliveryIssue:
+        return [OrderStatus.delivered, OrderStatus.cancelled, OrderStatus.closed];
       case OrderStatus.delivered:
         return [OrderStatus.closed];
       case OrderStatus.cancelled:
@@ -129,6 +136,8 @@ enum OrderStatus {
         return [];
     }
   }
+
+  bool canTransitionTo(OrderStatus next) => allowedNextStates.contains(next);
 }
 
 /// Payment status

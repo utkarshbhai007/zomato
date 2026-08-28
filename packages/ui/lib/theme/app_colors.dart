@@ -13,6 +13,7 @@ class AppColors {
   static const Color infoBlue = Color(0xFF2196F3);
   static const Color warningOrange = Color(0xFFFF9800);
   static const Color successGreen = Color(0xFF4CAF50);
+  static const Color error = Color(0xFFDC2626);
 
   // Background & Neutral colors
   static const Color backgroundLight = Color(0xFFF8F9FA);

@@ -1,15 +1,81 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:core/core.dart';
 import 'package:models/models.dart';
 import 'package:ui/ui.dart';
 import 'package:firebase/firebase.dart';
+import 'screens/auth/restaurant_login_screen.dart';
+import 'screens/onboarding/restaurant_onboarding_wizard.dart';
+import 'screens/onboarding/application_status_screen.dart';
+import 'screens/dashboard/restaurant_dashboard_screen.dart';
 
 void main() {
   runApp(const RestaurantApp());
 }
 
-class RestaurantApp extends StatelessWidget {
-  const RestaurantApp({super.key});
+enum RestaurantAppFlow {
+  auth,
+  onboarding,
+  status,
+  dashboard,
+}
+
+class RestaurantApp extends StatefulWidget {
+  final RestaurantAppFlow initialFlow;
+  final UserModel? initialUser;
+  final RestaurantModel? initialRestaurant;
+
+  const RestaurantApp({
+    super.key,
+    this.initialFlow = RestaurantAppFlow.auth,
+    this.initialUser,
+    this.initialRestaurant,
+  });
+
+  @override
+  State<RestaurantApp> createState() => _RestaurantAppState();
+}
+
+class _RestaurantAppState extends State<RestaurantApp> {
+  final AuthRepository _authRepo = FirestoreAuthRepository();
+  final RestaurantRepository _restaurantRepo = FirestoreRestaurantRepository();
+
+  late RestaurantAppFlow _currentFlow;
+  UserModel? _currentUser;
+  RestaurantModel? _currentRestaurant;
+
+  @override
+  void initState() {
+    super.initState();
+    _currentFlow = widget.initialFlow;
+    _currentUser = widget.initialUser;
+    _currentRestaurant = widget.initialRestaurant;
+  }
+
+  void _handleLoginSuccess(UserModel user) async {
+    _currentUser = user;
+    final res = await _restaurantRepo.getOwnerRestaurant(user.uid);
+    if (res.isSuccess && res.successOrNull != null) {
+      final rest = res.successOrNull!;
+      _currentRestaurant = rest;
+      if (rest.status == RestaurantStatus.approved) {
+        setState(() => _currentFlow = RestaurantAppFlow.dashboard);
+      } else {
+        setState(() => _currentFlow = RestaurantAppFlow.status);
+      }
+    } else {
+      setState(() => _currentFlow = RestaurantAppFlow.onboarding);
+    }
+  }
+
+  void _handleLogout() async {
+    await _authRepo.signOut();
+    setState(() {
+      _currentUser = null;
+      _currentRestaurant = null;
+      _currentFlow = RestaurantAppFlow.auth;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -17,253 +83,70 @@ class RestaurantApp extends StatelessWidget {
       title: 'Restaurant Partner App',
       theme: AppTheme.lightTheme,
       debugShowCheckedModeBanner: false,
-      home: const RestaurantDashboardScreen(),
+      home: _buildCurrentFlowWidget(),
     );
   }
-}
 
-class RestaurantDashboardScreen extends StatefulWidget {
-  const RestaurantDashboardScreen({super.key});
-
-  @override
-  State<RestaurantDashboardScreen> createState() => _RestaurantDashboardScreenState();
-}
-
-class _RestaurantDashboardScreenState extends State<RestaurantDashboardScreen> {
-  bool _isOpen = true;
-  int _tabIndex = 0;
-  final OrderRepository _orderRepo = MockOrderRepository();
-
-  List<OrderModel> _orders = [
-    OrderModel(
-      id: 'ORD_1001',
-      customerId: 'user_1',
-      customerName: 'Rahul Sharma',
-      customerPhone: '+919876543210',
-      restaurantId: 'rest_1',
-      restaurantName: 'Spice Junction Biryani',
-      items: [
-        const CartItemModel(
-          item: MenuItemModel(
-            id: 'm1',
-            restaurantId: 'rest_1',
-            categoryId: 'c1',
-            name: 'Chicken Biryani',
-            description: '',
-            priceMinor: 30000,
-            isVeg: false,
-          ),
-          quantity: 2,
-        ),
-      ],
-      subtotalMinor: 60000,
-      discountMinor: 5000,
-      deliveryFeeMinor: 4000,
-      taxMinor: 2750,
-      grandTotalMinor: 61750,
-      commissionMinor: 9000,
-      riderEarningMinor: 3200,
-      status: OrderStatus.placed,
-      paymentStatus: PaymentStatus.paid,
-      paymentMethod: PaymentMethod.razorpay,
-      deliveryAddress: const AddressModel(
-        id: 'a1',
-        userId: 'u1',
-        label: 'Home',
-        lat: 12.97,
-        lng: 77.59,
-        formattedAddress: 'Indiranagar 100ft road',
-      ),
-      createdAt: DateTime.now(),
-    ),
-  ];
-
-  void _updateStatus(String orderId, OrderStatus nextStatus) async {
-    final res = await _orderRepo.updateOrderStatus(orderId: orderId, newStatus: nextStatus);
-    setState(() {
-      final index = _orders.indexWhere((o) => o.id == orderId);
-      if (index >= 0) {
-        _orders[index] = OrderModel(
-          id: _orders[index].id,
-          customerId: _orders[index].customerId,
-          customerName: _orders[index].customerName,
-          customerPhone: _orders[index].customerPhone,
-          restaurantId: _orders[index].restaurantId,
-          restaurantName: _orders[index].restaurantName,
-          items: _orders[index].items,
-          subtotalMinor: _orders[index].subtotalMinor,
-          discountMinor: _orders[index].discountMinor,
-          deliveryFeeMinor: _orders[index].deliveryFeeMinor,
-          taxMinor: _orders[index].taxMinor,
-          grandTotalMinor: _orders[index].grandTotalMinor,
-          commissionMinor: _orders[index].commissionMinor,
-          riderEarningMinor: _orders[index].riderEarningMinor,
-          status: nextStatus,
-          paymentStatus: _orders[index].paymentStatus,
-          paymentMethod: _orders[index].paymentMethod,
-          deliveryAddress: _orders[index].deliveryAddress,
-          createdAt: _orders[index].createdAt,
+  Widget _buildCurrentFlowWidget() {
+    switch (_currentFlow) {
+      case RestaurantAppFlow.auth:
+        return RestaurantLoginScreen(
+          authRepo: _authRepo,
+          onLoginSuccess: _handleLoginSuccess,
         );
-      }
-    });
-  }
 
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Restaurant Partner Portal'),
-        actions: [
-          Row(
-            children: [
-              Text(
-                _isOpen ? 'STORE OPEN' : 'STORE CLOSED',
-                style: AppTypography.bodySmall.copyWith(
-                  fontWeight: FontWeight.bold,
-                  color: _isOpen ? AppColors.vegGreen : AppColors.nonVegRed,
-                ),
+      case RestaurantAppFlow.onboarding:
+        return RestaurantOnboardingWizard(
+          user: _currentUser ??
+              UserModel(
+                uid: 'owner_demo',
+                role: UserRole.restaurantOwner,
+                name: 'Chef Rajesh',
+                phone: '+919876543210',
+                email: 'rajesh@spicejunction.com',
+                createdAt: DateTime.now(),
               ),
-              Switch(
-                value: _isOpen,
-                activeColor: AppColors.vegGreen,
-                onChanged: (val) => setState(() => _isOpen = val),
-              ),
-            ],
-          ),
-        ],
-      ),
-      body: IndexedStack(
-        index: _tabIndex,
-        children: [
-          // Orders Tab
-          ListView(
-            padding: const EdgeInsets.all(16),
-            children: [
-              // Summary cards
-              Row(
-                children: [
-                  Expanded(child: _buildKpiCard('Today Orders', '${_orders.length}', AppColors.infoBlue)),
-                  const SizedBox(width: 12),
-                  Expanded(child: _buildKpiCard('Today Sales', '₹617.50', AppColors.successGreen)),
-                ],
-              ),
-              const SizedBox(height: 20),
-              const Text('LIVE ORDERS MANAGEMENT', style: AppTypography.titleMedium),
-              const SizedBox(height: 12),
+          restaurantRepo: _restaurantRepo,
+          existingDraft: _currentRestaurant,
+          onSubmitted: (submittedRestaurant) {
+            setState(() {
+              _currentRestaurant = submittedRestaurant;
+              _currentFlow = RestaurantAppFlow.status;
+            });
+          },
+        );
 
-              if (_orders.isEmpty)
-                const EmptyStateWidget(
-                  title: 'No Pending Orders',
-                  description: 'New orders placed by customers will appear here instantly.',
-                )
-              else
-                ..._orders.map((order) => Card(
-                      margin: const EdgeInsets.only(bottom: 12),
-                      child: Padding(
-                        padding: const EdgeInsets.all(16),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text('Order #${order.id}', style: AppTypography.titleMedium),
-                                StatusChip.orderStatus(order.status),
-                              ],
-                            ),
-                            const SizedBox(height: 8),
-                            Text('Customer: ${order.customerName} (${order.customerPhone})', style: AppTypography.bodyMedium),
-                            Text('Address: ${order.deliveryAddress.formattedAddress}', style: AppTypography.bodySmall),
-                            const Divider(height: 20),
-                            ...order.items.map((i) => Text('• ${i.item.name} x ${i.quantity}', style: AppTypography.bodyLarge)),
-                            const SizedBox(height: 12),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text('Total: ${CurrencyFormatter.formatMinor(order.grandTotalMinor)}', style: AppTypography.titleMedium.copyWith(color: AppColors.primary)),
-                                if (order.status == OrderStatus.placed) ...[
-                                  AppButton(
-                                    text: 'ACCEPT (20m)',
-                                    width: 130,
-                                    onPressed: () => _updateStatus(order.id, OrderStatus.accepted),
-                                  ),
-                                ] else if (order.status == OrderStatus.accepted) ...[
-                                  AppButton(
-                                    text: 'MARK PREPARING',
-                                    width: 150,
-                                    onPressed: () => _updateStatus(order.id, OrderStatus.preparing),
-                                  ),
-                                ] else if (order.status == OrderStatus.preparing) ...[
-                                  AppButton(
-                                    text: 'MARK READY',
-                                    width: 130,
-                                    onPressed: () => _updateStatus(order.id, OrderStatus.readyForPickup),
-                                  ),
-                                ],
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
-                    )),
-            ],
-          ),
+      case RestaurantAppFlow.status:
+        return ApplicationStatusScreen(
+          restaurant: _currentRestaurant ??
+              const RestaurantModel(
+                id: 'rest_pending_1',
+                ownerId: 'owner_demo',
+                name: 'Royal Spice Kitchen',
+                description: 'Authentic Biryanis & Gravies',
+                cuisines: ['Biryani', 'North Indian'],
+                lat: 12.9716,
+                lng: 77.5946,
+                address: '100ft Road, Indiranagar, Bengaluru',
+                status: RestaurantStatus.pending,
+                openingTime: '09:00',
+                closingTime: '23:00',
+                fssaiLicense: '11223344556677',
+              ),
+          onProceedToDashboard: () {
+            setState(() => _currentFlow = RestaurantAppFlow.dashboard);
+          },
+          onEditAndResubmit: () {
+            setState(() => _currentFlow = RestaurantAppFlow.onboarding);
+          },
+          onLogout: _handleLogout,
+        );
 
-          // Menu Stock Toggle Tab
-          ListView(
-            padding: const EdgeInsets.all(16),
-            children: [
-              const Text('MENU AVAILABILITY & STOCK', style: AppTypography.titleLarge),
-              const SizedBox(height: 12),
-              SwitchListTile(
-                title: const Text('Chicken Dum Biryani'),
-                subtitle: const Text('₹320.00'),
-                value: true,
-                onChanged: (val) {},
-              ),
-              SwitchListTile(
-                title: const Text('Paneer Tikka Biryani'),
-                subtitle: const Text('₹280.00'),
-                value: true,
-                onChanged: (val) {},
-              ),
-              SwitchListTile(
-                title: const Text('Garlic Butter Naan'),
-                subtitle: const Text('₹60.00'),
-                value: false,
-                onChanged: (val) {},
-              ),
-            ],
-          ),
-        ],
-      ),
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: _tabIndex,
-        onTap: (i) => setState(() => _tabIndex = i),
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.receipt_long), label: 'Live Orders'),
-          BottomNavigationBarItem(icon: Icon(Icons.restaurant_menu), label: 'Menu Stock'),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildKpiCard(String label, String value, Color color) {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: color.withOpacity(0.1),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: color.withOpacity(0.3)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(label, style: AppTypography.bodySmall.copyWith(color: color, fontWeight: FontWeight.bold)),
-          const SizedBox(height: 4),
-          Text(value, style: AppTypography.titleLarge.copyWith(color: color)),
-        ],
-      ),
-    );
+      case RestaurantAppFlow.dashboard:
+        return RestaurantDashboardScreen(
+          onLogout: _handleLogout,
+          restaurant: _currentRestaurant,
+        );
+    }
   }
 }

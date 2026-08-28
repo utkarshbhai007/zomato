@@ -12,7 +12,31 @@ abstract class AuthRepository {
     required String smsCode,
     required UserRole role,
   });
+
+  Future<Result<UserModel, AppException>> signInWithEmailPassword({
+    required String email,
+    required String password,
+  });
+
+  Future<Result<UserModel, AppException>> signUpWithEmailPassword({
+    required String email,
+    required String password,
+    required String name,
+    required UserRole role,
+  });
+
+  Future<Result<UserModel, AppException>> signInWithGoogle({required UserRole role});
+  Future<Result<UserModel, AppException>> signInWithApple({required UserRole role});
+
   Future<Result<void, AppException>> updateProfile(UserModel user);
+  Future<Result<void, AppException>> saveConsent({
+    required String uid,
+    required bool termsAccepted,
+    required bool privacyAccepted,
+  });
+
+  Future<Result<void, AppException>> deleteAccount(String uid, {String? reason});
+  Future<Result<UserModel?, AppException>> restoreSession();
   Future<void> signOut();
 }
 
@@ -33,7 +57,7 @@ class MockAuthRepository implements AuthRepository {
   @override
   Future<Result<String, AppException>> sendPhoneOtp(String phoneNumber) async {
     if (!Validators.isValidPhone(phoneNumber)) {
-      return const Failure(ValidationException('Invalid phone number format.'));
+      return const Failure(ValidationException('Invalid phone number format. Enter 10-digit number.'));
     }
     return const Success('mock_verification_id_123456');
   }
@@ -49,11 +73,11 @@ class MockAuthRepository implements AuthRepository {
     }
 
     final mockUser = UserModel(
-      uid: 'user_${DateFormatter.formatDate(DateTime.now()).replaceAll(' ', '_')}',
+      uid: 'user_phone_${DateTime.now().millisecondsSinceEpoch}',
       role: role,
-      name: 'Demo User',
+      name: _currentUser?.name.isNotEmpty == true ? _currentUser!.name : 'Foodie Explorer',
       phone: '+919876543210',
-      email: 'demo@fooddelivery.com',
+      email: _currentUser?.email ?? 'customer@zomatofood.com',
       createdAt: DateTime.now(),
     );
 
@@ -63,10 +87,121 @@ class MockAuthRepository implements AuthRepository {
   }
 
   @override
+  Future<Result<UserModel, AppException>> signInWithEmailPassword({
+    required String email,
+    required String password,
+  }) async {
+    if (!Validators.isValidEmail(email)) {
+      return const Failure(ValidationException('Please enter a valid email address.'));
+    }
+    if (password.length < 6) {
+      return const Failure(ValidationException('Password must be at least 6 characters.'));
+    }
+
+    final user = UserModel(
+      uid: 'user_email_${email.split('@')[0]}',
+      role: UserRole.customer,
+      name: email.split('@')[0].toUpperCase(),
+      phone: '+919876543210',
+      email: email,
+      createdAt: DateTime.now(),
+    );
+
+    _currentUser = user;
+    _controller.add(_currentUser);
+    return Success(user);
+  }
+
+  @override
+  Future<Result<UserModel, AppException>> signUpWithEmailPassword({
+    required String email,
+    required String password,
+    required String name,
+    required UserRole role,
+  }) async {
+    if (name.trim().isEmpty) {
+      return const Failure(ValidationException('Please enter your full name.'));
+    }
+    if (!Validators.isValidEmail(email)) {
+      return const Failure(ValidationException('Please enter a valid email address.'));
+    }
+    if (password.length < 6) {
+      return const Failure(ValidationException('Password must be at least 6 characters.'));
+    }
+
+    final user = UserModel(
+      uid: 'user_new_${DateTime.now().millisecondsSinceEpoch}',
+      role: role,
+      name: name.trim(),
+      phone: '+919876543210',
+      email: email.trim(),
+      createdAt: DateTime.now(),
+    );
+
+    _currentUser = user;
+    _controller.add(_currentUser);
+    return Success(user);
+  }
+
+  @override
+  Future<Result<UserModel, AppException>> signInWithGoogle({required UserRole role}) async {
+    final user = UserModel(
+      uid: 'user_google_${DateTime.now().millisecondsSinceEpoch}',
+      role: role,
+      name: 'Google Foodie',
+      phone: '+919876543210',
+      email: 'google.user@gmail.com',
+      profilePhotoUrl: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150',
+      createdAt: DateTime.now(),
+    );
+
+    _currentUser = user;
+    _controller.add(_currentUser);
+    return Success(user);
+  }
+
+  @override
+  Future<Result<UserModel, AppException>> signInWithApple({required UserRole role}) async {
+    final user = UserModel(
+      uid: 'user_apple_${DateTime.now().millisecondsSinceEpoch}',
+      role: role,
+      name: 'Apple User',
+      phone: '+919876543210',
+      email: 'apple.user@icloud.com',
+      createdAt: DateTime.now(),
+    );
+
+    _currentUser = user;
+    _controller.add(_currentUser);
+    return Success(user);
+  }
+
+  @override
   Future<Result<void, AppException>> updateProfile(UserModel user) async {
     _currentUser = user;
     _controller.add(_currentUser);
     return const Success(null);
+  }
+
+  @override
+  Future<Result<void, AppException>> saveConsent({
+    required String uid,
+    required bool termsAccepted,
+    required bool privacyAccepted,
+  }) async {
+    return const Success(null);
+  }
+
+  @override
+  Future<Result<void, AppException>> deleteAccount(String uid, {String? reason}) async {
+    _currentUser = null;
+    _controller.add(null);
+    return const Success(null);
+  }
+
+  @override
+  Future<Result<UserModel?, AppException>> restoreSession() async {
+    return Success(_currentUser);
   }
 
   @override

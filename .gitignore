@@ -1,17 +1,19 @@
 # Flutter / Dart
 .dart_tool/
+**/.dart_tool/
 .build/
 .pub/
 .pub-cache/
 build/
+**/build/
 .flutter-plugins
 .flutter-plugins-dependencies
 .packages
 
 # Node / Cloud Functions
 node_modules/
+**/node_modules/
 functions/lib/
-functions/node_modules/
 
 # Operating System
 .DS_Store
