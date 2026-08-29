@@ -333,7 +333,7 @@ void main() {
       final log1 = securityService.logPrivilegedAdminAction(
         actorId: 'admin_01',
         actorRole: UserRole.admin,
-        actorEmail: 'admin@zomato-clone.internal',
+        actorEmail: 'admin@pribite.internal',
         action: 'APPROVE_RESTAURANT_KYC',
         resourceType: 'restaurant',
         resourceId: 'rest_01',

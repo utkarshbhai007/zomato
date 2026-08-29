@@ -100,7 +100,7 @@ class _RiderAppState extends State<RiderApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Zomato Delivery Partner',
+      title: 'PriBite Delivery Partner',
       theme: AppTheme.lightTheme,
       debugShowCheckedModeBanner: false,
       home: _isLoading

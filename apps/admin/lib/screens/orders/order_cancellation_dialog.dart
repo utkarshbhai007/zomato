@@ -50,7 +50,7 @@ class _OrderCancellationDialogState extends State<OrderCancellationDialog> {
 
   final List<String> _refundOptions = [
     'Full Refund to Original Payment Source (Razorpay/Card)',
-    'Instant Credit to Customer Zomato Wallet Balance',
+    'Instant Credit to Customer PriBite Wallet Balance',
     'No Refund (Order already prepared & dispatched per policy)',
   ];
 

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 class AppColors {
   // Brand colors
-  static const Color primary = Color(0xFFE23744); // Zomato vibrant red
+  static const Color primary = Color(0xFFE23744); // PriBite brand primary red
   static const Color primaryDark = Color(0xFFC01F2C);
   static const Color primaryLight = Color(0xFFFFECEE);
 

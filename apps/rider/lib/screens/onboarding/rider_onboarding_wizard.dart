@@ -173,8 +173,8 @@ class _RiderOnboardingWizardState extends State<RiderOnboardingWizard> {
       city: _selectedCity,
       aadhaarNumber: _aadhaarNumberController.text.trim(),
       panNumber: _panNumberController.text.trim(),
-      rcDocumentUrl: _rcUploaded ? 'https://zomato.com/docs/rc_${widget.user.uid}.jpg' : null,
-      licenseDocumentUrl: _dlUploaded ? 'https://zomato.com/docs/dl_${widget.user.uid}.jpg' : null,
+      rcDocumentUrl: _rcUploaded ? 'https://pribite.com/docs/rc_${widget.user.uid}.jpg' : null,
+      licenseDocumentUrl: _dlUploaded ? 'https://pribite.com/docs/dl_${widget.user.uid}.jpg' : null,
       bankAccountNumber: _bankAccountController.text.trim(),
       bankIfscCode: _bankIfscController.text.trim(),
       bankAccountName: _accountHolderController.text.trim(),
@@ -683,7 +683,7 @@ class _RiderOnboardingWizardState extends State<RiderOnboardingWizard> {
                 ),
                 const Expanded(
                   child: Text(
-                    'I hereby confirm all provided information and documents are authentic and agree to the Zomato Delivery Partner Code of Conduct and Safety Guidelines.',
+                    'I hereby confirm all provided information and documents are authentic and agree to the PriBite Delivery Partner Code of Conduct and Safety Guidelines.',
                     style: TextStyle(fontSize: 11, color: AppColors.textPrimary, height: 1.3),
                   ),
                 ),

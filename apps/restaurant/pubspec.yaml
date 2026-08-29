@@ -1,5 +1,5 @@
 name: restaurant_app
-description: Restaurant Partner Portal for Multi-Vendor Food Delivery Platform.
+description: Restaurant Partner Application for PriBite Multi-Vendor Food Delivery.
 version: 1.0.0+1
 publish_to: 'none'
 
@@ -26,3 +26,5 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/images/

@@ -43,17 +43,17 @@ class _SettingsManagementScreenState extends State<SettingsManagementScreen> wit
 
   // 4. Support Directory
   final _supportPhoneCtrl = TextEditingController(text: '+91 1800-123-9662');
-  final _supportEmailCtrl = TextEditingController(text: 'support@zomato-clone.internal');
-  final _merchantEmailCtrl = TextEditingController(text: 'merchants@zomato-clone.internal');
+  final _supportEmailCtrl = TextEditingController(text: 'support@pribite.com');
+  final _merchantEmailCtrl = TextEditingController(text: 'merchants@pribite.com');
   final _fleetSosPhoneCtrl = TextEditingController(text: '+91 9988770011');
-  final _officeAddressCtrl = TextEditingController(text: 'Zomato Tower, 100ft Road, Indiranagar, Bengaluru, KA 560038');
+  final _officeAddressCtrl = TextEditingController(text: 'PriBite Tower, 100ft Road, Indiranagar, Bengaluru, KA 560038');
 
   // 5. Notification Templates
   String _selectedTemplate = 'ORDER_CONFIRMED_SMS';
   final Map<String, String> _templateTexts = {
     'ORDER_CONFIRMED_SMS': 'Hi {customer_name}, your order #{order_id} at {restaurant_name} is confirmed! Estimated delivery: {eta_mins} mins.',
     'KITCHEN_PREPARING_PUSH': '🍳 {restaurant_name} is now preparing your delicious meal for order #{order_id}.',
-    'RIDER_ASSIGNED_WHATSAPP': '🛵 Delivery partner {rider_name} has been assigned to order #{order_id}. Track live on the Zomato app!',
+    'RIDER_ASSIGNED_WHATSAPP': '🛵 Delivery partner {rider_name} has been assigned to order #{order_id}. Track live on the PriBite app!',
     'DELIVERED_FEEDBACK_PUSH': '🎉 Your order #{order_id} has been delivered! How was the food from {restaurant_name}? Tap to rate.',
     'ORDER_CANCELLED_SMS': 'Your order #{order_id} has been cancelled. Refund of {amount} has been initiated to your source payment method.',
   };
@@ -411,7 +411,7 @@ class _SettingsManagementScreenState extends State<SettingsManagementScreen> wit
                 onChanged: (val) => setState(() => _enableUpi = val),
               ),
               SwitchListTile(
-                title: const Text('Enable Zomato In-App Wallet & Instant Refunds', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+                title: const Text('Enable PriBite In-App Wallet & Instant Refunds', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
                 value: _enableWallet,
                 activeColor: AppColors.primary,
                 onChanged: (val) => setState(() => _enableWallet = val),

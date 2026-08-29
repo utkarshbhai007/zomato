@@ -95,23 +95,7 @@ class WebHeader extends StatelessWidget {
                   InkWell(
                     onTap: onLogoTapped,
                     borderRadius: BorderRadius.circular(8),
-                    child: const Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(Icons.delivery_dining, color: AppColors.primary, size: 32),
-                        SizedBox(width: 8),
-                        Text(
-                          'zomato',
-                          style: TextStyle(
-                            fontFamily: 'Montserrat',
-                            color: AppColors.primary,
-                            fontSize: 26,
-                            fontWeight: FontWeight.w900,
-                            letterSpacing: -1,
-                          ),
-                        ),
-                      ],
-                    ),
+                    child: const PriBiteBrandLogo(height: 40),
                   ),
                   const SizedBox(width: 20),
 

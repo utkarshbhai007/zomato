@@ -17,7 +17,7 @@ void main() {
     });
 
     test('2. PII Redactor: Masks customer email addresses', () {
-      expect(PiiRedactor.maskEmail('customer@zomato.com'), equals('c****r@zomato.com'));
+      expect(PiiRedactor.maskEmail('customer@pribite.com'), equals('c****r@pribite.com'));
       expect(PiiRedactor.maskEmail('u@domain.com'), equals('u*@domain.com'));
       expect(PiiRedactor.maskEmail('invalid-email'), equals('******'));
     });

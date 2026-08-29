@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:core/core.dart';
 import 'package:models/models.dart';
+import 'package:ui/ui.dart';
 import 'package:firebase/firebase.dart';
 import 'package:customer_app/main.dart';
 import 'package:customer_app/screens/auth/onboarding_screen.dart';
@@ -47,7 +48,7 @@ void main() {
       ),
     ));
 
-    expect(find.text('zomato'), findsOneWidget);
+    expect(find.byType(PriBiteBrandLogo), findsOneWidget);
     expect(find.text('Phone OTP'), findsOneWidget);
     expect(find.text('Email Login'), findsOneWidget);
     expect(find.text('CONTINUE WITH OTP'), findsOneWidget);
@@ -361,7 +362,7 @@ void main() {
     ));
 
     expect(find.text('Utkarsh Sharma'), findsOneWidget);
-    expect(find.text('ZOMATO GOLD MEMBER'), findsOneWidget);
+    expect(find.text('PRIBITE GOLD MEMBER'), findsOneWidget);
     expect(find.text('PAST ORDERS & REORDER'), findsOneWidget);
     expect(find.text('REORDER'), findsOneWidget);
     expect(find.text('RECEIPT'), findsOneWidget);

@@ -46,7 +46,7 @@ class _CustomerAppState extends State<CustomerApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Zomato Food Delivery',
+      title: 'PriBite Food Delivery',
       theme: AppTheme.lightTheme,
       debugShowCheckedModeBanner: false,
       home: _buildCurrentFlowWidget(),

@@ -16,3 +16,4 @@ export 'widgets/notification_center_sheet.dart';
 export 'widgets/responsive_helper.dart';
 export 'widgets/state_views.dart';
 export 'widgets/confirm_destructive_dialog.dart';
+export 'widgets/pribite_brand_logo.dart';

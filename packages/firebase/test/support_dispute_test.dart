@@ -48,7 +48,7 @@ void main() {
         role: UserRole.customer,
         category: 'general_inquiry',
         subject: 'Gold Membership query',
-        description: 'How do I renew my Zomato Gold membership with UPI autopay?',
+        description: 'How do I renew my PriBite Gold membership with UPI autopay?',
         priority: 'medium',
       );
 

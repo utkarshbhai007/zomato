@@ -115,7 +115,7 @@ class _RiderLoginScreenState extends State<RiderLoginScreen> {
               ),
               const SizedBox(height: 16),
               const Text(
-                'Zomato Delivery Fleet',
+                'PriBite Delivery Fleet',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontFamily: 'Okra',

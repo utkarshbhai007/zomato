@@ -23,7 +23,7 @@ class AdminWebDashboard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Admin Web Dashboard',
+      title: 'PriBite Admin Portal',
       theme: AppTheme.lightTheme,
       debugShowCheckedModeBanner: false,
       home: const AdminMainLayout(),
@@ -94,7 +94,7 @@ class _AdminMainLayoutState extends State<AdminMainLayout> {
     ),
     CouponModel(
       id: 'c2',
-      code: 'ZOMATO100',
+      code: 'PRIBITE100',
       type: CouponType.flat,
       value: 10000,
       minOrderValueMinor: 30000,
@@ -149,7 +149,7 @@ class _AdminMainLayoutState extends State<AdminMainLayout> {
     final res = await _supportRepo.sendMessage(
       ticketId: _selectedTicket!.id,
       senderId: 'agent_admin',
-      senderName: 'Zomato Operations Lead',
+      senderName: 'PriBite Operations Lead',
       senderRole: UserRole.supportAgent,
       message: text,
     );
@@ -237,7 +237,7 @@ class _AdminMainLayoutState extends State<AdminMainLayout> {
                 children: [
                   Icon(Icons.fastfood, color: AppColors.primary, size: 28),
                   SizedBox(width: 8),
-                  Text('Zomato Admin', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: AppColors.primary)),
+                  Text('PriBite Admin', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: AppColors.primary)),
                 ],
               ),
             ),

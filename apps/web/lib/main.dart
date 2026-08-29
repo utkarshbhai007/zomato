@@ -25,7 +25,7 @@ class CustomerWebPlatform extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Zomato Food Delivery Web Marketplace',
+      title: 'PriBite - Food Delivery Marketplace',
       theme: AppTheme.lightTheme,
       debugShowCheckedModeBanner: false,
       home: CustomerWebMainLayout(restaurantRepository: restaurantRepository),
@@ -356,7 +356,7 @@ class _CustomerWebMainLayoutState extends State<CustomerWebMainLayout> {
               ),
               const SizedBox(height: 12),
               const Text(
-                '© 2026 Zomato Food Marketplace Platform • Built with Flutter Web & Firebase REST Engine',
+                '© 2026 PriBite Food Marketplace Platform • Built with Flutter Web & Firebase REST Engine',
                 style: TextStyle(color: Colors.grey, fontSize: 11),
                 textAlign: TextAlign.center,
               ),

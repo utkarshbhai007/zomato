@@ -273,7 +273,7 @@ class _DashboardOverviewScreenState extends State<DashboardOverviewScreen> {
                 const Divider(height: 12),
                 _buildLedgerRow(Icons.store, Colors.blue.shade700, 'New Partner Store Approved', 'Tandoori Nights & Grills (#REST_99)', 'FSSAI Verified: 11223344556677', '1 hour ago'),
                 const Divider(height: 12),
-                _buildLedgerRow(Icons.support_agent, Colors.orange.shade800, 'Customer Ticket Resolved', 'Refund Approved for Spilled Beverage (#ORD_4891)', '₹ 85.00 Credited to Zomato Wallet', '2 hours ago'),
+                _buildLedgerRow(Icons.support_agent, Colors.orange.shade800, 'Customer Ticket Resolved', 'Refund Approved for Spilled Beverage (#ORD_4891)', '₹ 85.00 Credited to PriBite Wallet', '2 hours ago'),
               ],
             ),
           ),

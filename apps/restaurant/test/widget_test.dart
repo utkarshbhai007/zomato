@@ -22,7 +22,7 @@ void main() {
   testWidgets('Restaurant app boots and renders auth screen by default', (WidgetTester tester) async {
     await tester.pumpWidget(const RestaurantApp());
     expect(find.byType(RestaurantApp), findsOneWidget);
-    expect(find.text('Zomato Restaurant Partner'), findsOneWidget);
+    expect(find.text('PriBite Restaurant Partner'), findsOneWidget);
     expect(find.text('Phone OTP'), findsOneWidget);
     expect(find.text('Email Login'), findsOneWidget);
   });
@@ -38,7 +38,7 @@ void main() {
       ),
     ));
 
-    expect(find.text('Zomato Restaurant Partner'), findsOneWidget);
+    expect(find.text('PriBite Restaurant Partner'), findsOneWidget);
     expect(find.text('SEND VERIFICATION OTP'), findsOneWidget);
 
     await tester.enterText(find.byType(TextField).first, '9876543210');
@@ -556,7 +556,7 @@ void main() {
     expect(find.text('Active Campaigns & Deals'), findsOneWidget);
     expect(find.text('Performance & ROI'), findsOneWidget);
     expect(find.text('WELCOME50'), findsOneWidget);
-    expect(find.text('ZOMATOGOLD'), findsOneWidget);
+    expect(find.text('PRIBITEGOLD'), findsOneWidget);
     expect(find.text('CREATE OFFER'), findsOneWidget);
 
     await tester.drag(find.byType(ListView).first, const Offset(0, -400));

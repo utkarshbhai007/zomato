@@ -41,7 +41,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(AdminWebDashboard), findsOneWidget);
-    expect(find.text('Zomato Admin'), findsOneWidget);
+    expect(find.text('PriBite Admin'), findsOneWidget);
     expect(find.text('Dashboard KPIs'), findsOneWidget);
     expect(find.text('User Management'), findsOneWidget);
     expect(find.text('Restaurants KYC'), findsOneWidget);
@@ -880,7 +880,7 @@ void main() {
 
     // Verify Coupons Tab (Tab 0)
     expect(find.text('WELCOME50'), findsOneWidget);
-    expect(find.text('ZOMATOFEAST'), findsOneWidget);
+    expect(find.text('PRIBITEFEAST'), findsOneWidget);
     expect(find.text('CREATE NEW COUPON'), findsOneWidget);
 
     // Switch to Banners Tab (Tab 1)

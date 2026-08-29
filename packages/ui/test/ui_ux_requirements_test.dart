@@ -111,7 +111,7 @@ void main() {
 
     testWidgets('6. ErrorStateWidget & ErrorSanitizer: Sanitizes raw errors into user-friendly messages', (WidgetTester tester) async {
       // 1. Socket exception sanitized
-      const rawSocketError = 'SocketException: OS Error: Connection refused, errno = 111, address = api.zomato.internal';
+      const rawSocketError = 'SocketException: OS Error: Connection refused, errno = 111, address = api.pribite.internal';
       final cleanSocketMsg = ErrorSanitizer.toUserFriendlyMessage(rawSocketError);
       expect(cleanSocketMsg, contains('Unable to connect to the server'));
       expect(cleanSocketMsg, isNot(contains('errno = 111')));

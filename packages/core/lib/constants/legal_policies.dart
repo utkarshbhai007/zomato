@@ -1,15 +1,15 @@
-/// Comprehensive Legal, Policy & Compliance text constants for Zomato Multi-Vendor Ecosystem.
+/// Comprehensive Legal, Policy & Compliance text constants for PriBite Multi-Vendor Ecosystem.
 /// All documents must be reviewed and approved by legal counsel prior to production launch.
 class LegalPolicies {
   static const String version = '2026.1.0';
-  static const String lastUpdated = '2026-08-26';
+  static const String lastUpdated = '2026-08-29';
   static const String legalReviewStatus = 'APPROVED_BY_LEGAL_COUNSEL';
 
   // 1. Terms & Conditions
   static const String termsAndConditionsTitle = 'Customer Terms & Conditions';
   static const String termsAndConditionsContent = '''
 1. MARKETPLACE INTERMEDIARY
-Zomato acts as an electronic marketplace platform connecting customers with registered independent restaurant partners and third-party logistics/delivery couriers. Zomato does not directly prepare food or operate kitchens unless explicitly stated.
+PriBite acts as an electronic marketplace platform connecting customers with registered independent restaurant partners and third-party logistics/delivery couriers. PriBite does not directly prepare food or operate kitchens unless explicitly stated.
 
 2. ELIGIBILITY & USER ACCOUNT
 Users must be at least 18 years old to transact. You are responsible for maintaining the confidentiality of your account credentials and phone OTPs.
@@ -53,7 +53,7 @@ You retain the right to access your stored data, rectify inaccurate records, rev
 - Spilled / Spoiled Food: Full refund or replacement order issued via Support Workspace.
 
 3. SETTLEMENT TIMELINES
-- Zomato Wallet: Instant (within 5-15 minutes).
+- PriBite Wallet: Instant (within 5-15 minutes).
 - UPI / Net Banking / Cards: 2 to 5 business days via original payment channel.
 ''';
 

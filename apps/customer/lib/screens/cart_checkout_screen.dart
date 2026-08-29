@@ -64,7 +64,7 @@ class _CartCheckoutScreenState extends State<CartCheckoutScreen> {
       'maxDiscountMinor': 10000,
     },
     {
-      'code': 'ZOMATO100',
+      'code': 'PRIBITE100',
       'title': 'FLAT ₹100 OFF',
       'description': 'On minimum order value of ₹300. Flat discount ₹100.',
       'minOrderMinor': 30000,
@@ -108,7 +108,7 @@ class _CartCheckoutScreenState extends State<CartCheckoutScreen> {
   void _recalculateDiscount() {
     if (_appliedCouponCode == 'WELCOME50') {
       _appliedDiscountMinor = (_subtotalMinor * 0.5).round().clamp(0, 10000);
-    } else if (_appliedCouponCode == 'ZOMATO100') {
+    } else if (_appliedCouponCode == 'PRIBITE100') {
       _appliedDiscountMinor = _subtotalMinor >= 30000 ? 10000 : 0;
     } else if (_appliedCouponCode == 'FESTIVE20') {
       _appliedDiscountMinor = (_subtotalMinor * 0.2).round().clamp(0, 15000);
@@ -128,19 +128,19 @@ class _CartCheckoutScreenState extends State<CartCheckoutScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('🎉 Coupon WELCOME50 applied! Saved ${CurrencyFormatter.formatMinor(_appliedDiscountMinor)}')),
       );
-    } else if (cleanCode == 'ZOMATO100') {
+    } else if (cleanCode == 'PRIBITE100') {
       if (_subtotalMinor >= 30000) {
         setState(() {
-          _appliedCouponCode = 'ZOMATO100';
-          _couponController.text = 'ZOMATO100';
+          _appliedCouponCode = 'PRIBITE100';
+          _couponController.text = 'PRIBITE100';
           _recalculateDiscount();
         });
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('🎉 Coupon ZOMATO100 applied! Saved ₹100.00')),
+          const SnackBar(content: Text('🎉 Coupon PRIBITE100 applied! Saved ₹100.00')),
         );
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('ZOMATO100 requires minimum subtotal of ₹300.00')),
+          const SnackBar(content: Text('PRIBITE100 requires minimum subtotal of ₹300.00')),
         );
       }
     } else if (cleanCode == 'FESTIVE20') {

@@ -248,31 +248,7 @@ class _LoginScreenState extends State<LoginScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const SizedBox(height: 16),
-              // Brand Logo & Title
-              Row(
-                children: [
-                  Container(
-                    width: 44,
-                    height: 44,
-                    decoration: BoxDecoration(
-                      color: AppColors.primary,
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: const Icon(Icons.fastfood, color: Colors.white, size: 26),
-                  ),
-                  const SizedBox(width: 12),
-                  const Text(
-                    'zomato',
-                    style: TextStyle(
-                      fontFamily: 'Montserrat',
-                      fontSize: 32,
-                      fontWeight: FontWeight.w900,
-                      color: AppColors.primary,
-                      fontStyle: FontStyle.italic,
-                    ),
-                  ),
-                ],
-              ),
+              const Center(child: PriBiteBrandLogo(height: 50)),
               const SizedBox(height: 20),
               const Text('India\'s #1 Food Delivery App', style: AppTypography.displayLarge),
               const SizedBox(height: 6),
@@ -456,7 +432,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   child: TextButton(
                     onPressed: () => setState(() => _isSignUp = !_isSignUp),
                     child: Text(
-                      _isSignUp ? 'Already have an account? Log In' : 'New to Zomato? Create Account',
+                      _isSignUp ? 'Already have an account? Log In' : 'New to PriBite? Create Account',
                       style: const TextStyle(color: AppColors.primary, fontWeight: FontWeight.bold),
                     ),
                   ),

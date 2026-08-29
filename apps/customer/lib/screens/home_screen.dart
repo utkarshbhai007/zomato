@@ -75,7 +75,7 @@ class _HomeScreenState extends State<HomeScreen> {
       'detail': 'Up to ₹100 • Min order ₹200',
     },
     {
-      'code': 'ZOMATO100',
+      'code': 'PRIBITE100',
       'discount': 'FLAT ₹100 OFF',
       'detail': 'On orders above ₹300',
     },

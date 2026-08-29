@@ -35,7 +35,7 @@ class _MarketingManagementScreenState extends State<MarketingManagementScreen> w
     ),
     AdminCouponModel(
       id: 'c_02',
-      code: 'ZOMATOFEAST',
+      code: 'PRIBITEFEAST',
       description: 'Flat ₹150 OFF on grand party orders above ₹799',
       type: CouponType.flat,
       value: 15000, // ₹150.00

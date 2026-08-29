@@ -154,7 +154,7 @@ class _RiderStatusScreenState extends State<RiderStatusScreen> {
                     ? 'Congratulations ${_rider.name}! Your delivery partner documents have been verified. You can now go online and start accepting delivery orders.'
                     : (isRejected
                         ? 'Your submission needs updates before approval. Please review the compliance feedback below.'
-                        : 'Thank you for registering with Zomato Delivery Fleet! Our compliance team is verifying your Driving License, RC, and Aadhaar documents.'),
+                        : 'Thank you for registering with PriBite Delivery Fleet! Our compliance team is verifying your Driving License, RC, and Aadhaar documents.'),
                 textAlign: TextAlign.center,
                 style: const TextStyle(fontSize: 13, color: AppColors.textSecondary, height: 1.4),
               ),

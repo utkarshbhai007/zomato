@@ -231,7 +231,7 @@ class _RestaurantLoginScreenState extends State<RestaurantLoginScreen> with Sing
               const SizedBox(height: 16),
               const Center(
                 child: Text(
-                  'Zomato Restaurant Partner',
+                  'PriBite Restaurant Partner',
                   style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: AppColors.textPrimary),
                 ),
               ),
@@ -387,7 +387,7 @@ class _RestaurantLoginScreenState extends State<RestaurantLoginScreen> with Sing
               const SizedBox(height: 24),
               const Center(
                 child: Text(
-                  'By signing in, you agree to Zomato Partner Terms & Merchant Guidelines.',
+                  'By signing in, you agree to PriBite Partner Terms & Merchant Guidelines.',
                   textAlign: TextAlign.center,
                   style: TextStyle(fontSize: 11, color: AppColors.textSecondary),
                 ),

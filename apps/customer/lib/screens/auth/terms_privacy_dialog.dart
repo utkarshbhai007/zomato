@@ -97,11 +97,11 @@ class TermsPrivacyDialog extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('Terms of Service (Zomato Platform)', style: AppTypography.titleLarge),
+          const Text('Terms of Service (PriBite Platform)', style: AppTypography.titleLarge),
           const SizedBox(height: 8),
           const Text('Effective Date: August 2026', style: TextStyle(color: Colors.grey, fontSize: 12)),
           const Divider(height: 24),
-          _buildSection('1. Marketplace Services', 'Zomato operates as a multi-vendor online technology platform connecting independent restaurant partners, riders, and customers. Zomato does not prepare food or control kitchen operations.'),
+          _buildSection('1. Marketplace Services', 'PriBite operates as a multi-vendor online technology platform connecting independent restaurant partners, riders, and customers. PriBite does not prepare food or control kitchen operations.'),
           _buildSection('2. Account & Eligibility', 'You must be at least 18 years of age or possess legal parental consent. You agree to maintain the confidentiality of your credentials and Phone OTP.'),
           _buildSection('3. Pricing, GST & Taxes', 'All menu prices are determined by partner restaurants. Delivery fees and 5% GST are calculated authoritatively and itemized clearly at checkout.'),
           _buildSection('4. Cancellations & Instant Refunds', 'Orders can be cancelled before kitchen acceptance with a 100% instant refund credited to your in-app wallet or original payment source.'),

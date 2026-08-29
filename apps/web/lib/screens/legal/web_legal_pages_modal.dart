@@ -172,17 +172,17 @@ class _WebLegalPagesModalState extends State<WebLegalPagesModal> with SingleTick
                           const ListTile(
                             leading: Icon(Icons.email, color: AppColors.primary),
                             title: Text('Support & Dispute Resolutions Email', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
-                            subtitle: Text('support@zomato-clone.internal', style: TextStyle(fontSize: 11)),
+                            subtitle: Text('support@pribite.com', style: TextStyle(fontSize: 11)),
                           ),
                           const ListTile(
                             leading: Icon(Icons.security, color: AppColors.primary),
                             title: Text('Data Protection & Grievance Officer (DPDP Act)', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
-                            subtitle: Text('grievance.officer@zomato-clone.internal', style: TextStyle(fontSize: 11)),
+                            subtitle: Text('grievance.officer@pribite.com', style: TextStyle(fontSize: 11)),
                           ),
                           const ListTile(
                             leading: Icon(Icons.location_city, color: AppColors.primary),
                             title: Text('Registered Headquarters Office', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
-                            subtitle: Text('Zomato Tower, 100ft Road, Indiranagar, Bengaluru, Karnataka 560038', style: TextStyle(fontSize: 11)),
+                            subtitle: Text('PriBite Tower, 100ft Road, Indiranagar, Bengaluru, Karnataka 560038', style: TextStyle(fontSize: 11)),
                           ),
                         ],
                       ),

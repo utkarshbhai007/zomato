@@ -23,7 +23,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(RiderApp), findsOneWidget);
-    expect(find.text('Zomato Delivery Fleet'), findsOneWidget);
+    expect(find.text('PriBite Delivery Fleet'), findsOneWidget);
     expect(find.text('Enter Mobile Number'), findsOneWidget);
     expect(find.text('Daily\nPayouts'), findsOneWidget);
   });

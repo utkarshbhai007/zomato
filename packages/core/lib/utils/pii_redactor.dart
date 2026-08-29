@@ -29,7 +29,7 @@ class PiiRedactor {
   }
 
   /// Masks email address leaving first letter and domain visible
-  /// Example: "customer@zomato.com" -> "c****r@zomato.com"
+  /// Example: "customer@pribite.com" -> "c****r@pribite.com"
   static String maskEmail(String? email) {
     if (email == null || !email.contains('@')) return '******';
     final parts = email.split('@');

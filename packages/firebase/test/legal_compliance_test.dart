@@ -45,7 +45,7 @@ void main() {
       expect(LegalPolicies.refundPolicyContent, contains('Free Cancellation: Within 60 seconds'));
       expect(LegalPolicies.refundPolicyContent, contains('50% deduction applies'));
       expect(LegalPolicies.refundPolicyContent, contains('100% deduction'));
-      expect(LegalPolicies.refundPolicyContent, contains('Zomato Wallet: Instant'));
+      expect(LegalPolicies.refundPolicyContent, contains('PriBite Wallet: Instant'));
     });
 
     test('4. Restaurant Partner Terms: FSSAI hygiene, commercial commission & catalog SLAs', () {

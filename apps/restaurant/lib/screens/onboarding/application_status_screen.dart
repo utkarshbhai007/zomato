@@ -165,7 +165,7 @@ class ApplicationStatusScreen extends StatelessWidget {
                   ),
                   onPressed: () {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Checking review status with Zomato Onboarding Desk...')),
+                      const SnackBar(content: Text('Checking review status with PriBite Onboarding Desk...')),
                     );
                   },
                 ),
@@ -232,7 +232,7 @@ class ApplicationStatusScreen extends StatelessWidget {
   String _getStatusDescription(RestaurantStatus status) {
     switch (status) {
       case RestaurantStatus.approved:
-        return 'Your restaurant is verified and live on Zomato platform. You can now accept incoming orders and manage your menu.';
+        return 'Your restaurant is verified and live on PriBite platform. You can now accept incoming orders and manage your menu.';
       case RestaurantStatus.rejected:
         return 'Our compliance team reviewed your KYC documents. Please resolve the remarks below and resubmit.';
       case RestaurantStatus.suspended:

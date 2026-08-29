@@ -44,7 +44,7 @@ class _AvailabilitySettingsScreenState extends State<AvailabilitySettingsScreen>
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('Update Frequency to Zomato Server:', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+                  const Text('Update Frequency to PriBite Server:', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
                   const SizedBox(height: 8),
                   Row(
                     children: [5, 10, 30].map((sec) {

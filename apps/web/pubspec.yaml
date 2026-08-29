@@ -1,5 +1,5 @@
 name: customer_web
-description: Customer Web Ordering Experience for Multi-Vendor Food Delivery Platform.
+description: Customer Web Ordering Experience for PriBite Multi-Vendor Food Delivery Platform.
 version: 1.0.0+1
 publish_to: 'none'
 
@@ -26,3 +26,5 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/images/

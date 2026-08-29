@@ -78,8 +78,8 @@ class LocationPermissionDialog extends StatelessWidget {
           children: [
             Text(
               isBackground
-                  ? 'Zomato Rider collects background location data to enable live GPS route tracking for customers and restaurant dispatch even when the app is closed or your phone screen is locked during active deliveries.'
-                  : 'To receive delivery orders from nearby restaurants and provide turn-by-turn customer navigation, Zomato needs access to your device GPS location.',
+                  ? 'PriBite Rider collects background location data to enable live GPS route tracking for customers and restaurant dispatch even when the app is closed or your phone screen is locked during active deliveries.'
+                  : 'To receive delivery orders from nearby restaurants and provide turn-by-turn customer navigation, PriBite needs access to your device GPS location.',
               style: const TextStyle(fontSize: 13, height: 1.4, color: AppColors.textPrimary),
             ),
             const SizedBox(height: 14),

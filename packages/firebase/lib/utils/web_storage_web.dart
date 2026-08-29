@@ -4,7 +4,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'package:models/models.dart';
 
-const String _storageKey = 'zomato_live_orders_v2_key';
+const String _storageKey = 'pribite_live_orders_v2_key';
 
 void saveOrdersToWebStorage(List<OrderModel> orders) {
   try {

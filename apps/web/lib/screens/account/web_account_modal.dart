@@ -97,7 +97,7 @@ class _WebAccountModalState extends State<WebAccountModal> with SingleTickerProv
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text('Utkarsh Anand', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-                        Text('+91 98765 43210 • utkarsh@zomato-web.com', style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                        Text('+91 98765 43210 • utkarsh@pribite.com', style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
                       ],
                     ),
                   ],
@@ -201,7 +201,7 @@ class _WebAccountModalState extends State<WebAccountModal> with SingleTickerProv
                               Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text('ZOMATO WEB WALLET', style: TextStyle(color: Colors.white70, fontSize: 10, fontWeight: FontWeight.bold)),
+                                  Text('PRIBITE WEB WALLET', style: TextStyle(color: Colors.white70, fontSize: 10, fontWeight: FontWeight.bold)),
                                   SizedBox(height: 4),
                                   Text('₹ 2,500.00', style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.bold)),
                                 ],

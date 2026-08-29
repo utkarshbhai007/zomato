@@ -77,7 +77,7 @@ class MockAuthRepository implements AuthRepository {
       role: role,
       name: _currentUser?.name.isNotEmpty == true ? _currentUser!.name : 'Foodie Explorer',
       phone: '+919876543210',
-      email: _currentUser?.email ?? 'customer@zomatofood.com',
+      email: _currentUser?.email ?? 'customer@pribite.com',
       createdAt: DateTime.now(),
     );
 

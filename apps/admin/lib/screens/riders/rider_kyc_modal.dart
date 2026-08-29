@@ -34,7 +34,7 @@ class AdminRiderModel {
     required this.uid,
     required this.name,
     required this.phone,
-    this.email = 'rider@zomato.com',
+    this.email = 'rider@pribite.com',
     required this.vehicleType,
     required this.vehicleNumber,
     required this.licenseNumber,

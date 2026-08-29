@@ -74,7 +74,7 @@ class _RestaurantDetailScreenState extends State<RestaurantDetailScreen> {
     },
     {
       'title': 'FLAT ₹100 OFF',
-      'code': 'ZOMATO100',
+      'code': 'PRIBITE100',
       'sub': 'Valid on orders above ₹349',
     },
     {
@@ -422,7 +422,7 @@ class _RestaurantDetailScreenState extends State<RestaurantDetailScreen> {
                 icon: const Icon(Icons.share, color: Colors.white),
                 onPressed: () {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text('Sharing restaurant link: zomato.com/r/${widget.restaurant.id}')),
+                    SnackBar(content: Text('Sharing restaurant link: pribite.com/r/${widget.restaurant.id}')),
                   );
                 },
               ),

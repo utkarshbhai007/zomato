@@ -133,17 +133,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                   },
                 ),
                 const SizedBox(height: 28),
-                const Text(
-                  'zomato',
-                  style: TextStyle(
-                    fontFamily: 'Montserrat',
-                    fontSize: 42,
-                    fontWeight: FontWeight.w900,
-                    letterSpacing: -1.5,
-                    color: Colors.white,
-                    fontStyle: FontStyle.italic,
-                  ),
-                ),
+                const PriBiteBrandLogo(height: 60),
                 const SizedBox(height: 8),
                 const Text(
                   'DELIVERY IN MINUTES',

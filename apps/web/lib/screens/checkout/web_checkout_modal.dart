@@ -256,7 +256,7 @@ class _WebCheckoutModalState extends State<WebCheckoutModal> {
                             onChanged: (v) => setState(() => _paymentMethod = v!),
                           ),
                           RadioListTile<String>(
-                            title: const Text('Zomato Wallet Balance', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+                            title: const Text('PriBite Wallet Balance', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
                             subtitle: const Text('Available Balance: ₹2,500.00', style: TextStyle(fontSize: 10)),
                             value: 'Wallet',
                             groupValue: _paymentMethod,

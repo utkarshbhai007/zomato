@@ -79,7 +79,7 @@ class _ProofOfDeliveryDialogState extends State<ProofOfDeliveryDialog> {
             const SizedBox(height: 8),
 
             Text(
-              'Ask ${widget.customerName} for the 4-digit Delivery OTP shown on their Zomato app:',
+              'Ask ${widget.customerName} for the 4-digit Delivery OTP shown on their PriBite app:',
               style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
             ),
             const SizedBox(height: 14),

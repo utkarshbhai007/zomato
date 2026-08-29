@@ -89,7 +89,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(CustomerWebPlatform), findsOneWidget);
-    expect(find.text('zomato'), findsOneWidget);
+    expect(find.byType(PriBiteBrandLogo), findsOneWidget);
     expect(find.text('Indiranagar 100ft Road, Bengaluru'), findsOneWidget);
     expect(find.text('Royal Biryani Feast Festival'), findsOneWidget);
     expect(find.text('WHAT\'S ON YOUR MIND?'), findsOneWidget);
@@ -127,7 +127,7 @@ void main() {
 
     await tester.pumpAndSettle();
 
-    expect(find.text('zomato'), findsOneWidget);
+    expect(find.byType(PriBiteBrandLogo), findsOneWidget);
     expect(find.text('Indiranagar 100ft Road, Bengaluru'), findsOneWidget);
 
     // Open location picker

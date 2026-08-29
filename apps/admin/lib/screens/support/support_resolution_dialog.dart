@@ -51,8 +51,8 @@ class _SupportResolutionDialogState extends State<SupportResolutionDialog> {
   final List<String> _compensations = [
     'No Compensation Required',
     'Full Refund to Original Source (Razorpay)',
-    'Partial Item Refund to Zomato Wallet Balance',
-    'Complimentary Zomato Pro Voucher / Coupon Code',
+    'Partial Item Refund to PriBite Wallet Balance',
+    'Complimentary PriBite Pro Voucher / Coupon Code',
     'Rider Wait-Time Bonus credited',
   ];
 

@@ -13,7 +13,7 @@ class OfferModel {
   final String title;
   final String description;
   final OfferFundingType fundingType;
-  final String coFundingShare; // e.g. "50% Zomato / 50% Partner"
+  final String coFundingShare; // e.g. "50% PriBite / 50% Partner"
   final CouponType discountType; // flat or percentage
   final int discountValue; // minor amount or percentage integer (e.g. 50 for 50%)
   final int minOrderValueMinor;

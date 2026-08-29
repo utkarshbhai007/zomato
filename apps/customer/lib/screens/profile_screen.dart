@@ -127,7 +127,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         title: const Text('Log Out?'),
-        content: const Text('Are you sure you want to log out of your Zomato account?'),
+        content: const Text('Are you sure you want to log out of your PriBite account?'),
         actions: [
           TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('CANCEL')),
           ElevatedButton(
@@ -762,7 +762,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                           decoration: BoxDecoration(color: AppColors.primary, borderRadius: BorderRadius.circular(4)),
-                          child: const Text('ZOMATO GOLD MEMBER',
+                          child: const Text('PRIBITE GOLD MEMBER',
                               style: TextStyle(color: Colors.white, fontSize: 9, fontWeight: FontWeight.bold)),
                         ),
                       ],
@@ -924,7 +924,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 const Divider(height: 1),
                 ListTile(
                   leading: const Icon(Icons.account_balance_wallet_outlined, color: AppColors.primary),
-                  title: const Text('Zomato In-App Wallet & Cash', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
+                  title: const Text('PriBite In-App Wallet & Cash', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
                   subtitle: const Text('Instant refunds & 1-tap fast checkout', style: TextStyle(fontSize: 11)),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: widget.onOpenWallet,

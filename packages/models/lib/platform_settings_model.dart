@@ -48,9 +48,9 @@ class PlatformSettingsModel {
     this.isTelematicsEnabled = true,
     this.isAiRecommendationsEnabled = true,
     this.customerSupportPhone = '+91 1800-123-9662',
-    this.supportEmail = 'support@zomato-clone.internal',
+    this.supportEmail = 'support@pribite.com',
     this.fleetSosPhone = '+91 9988770011',
-    this.registeredAddress = 'Zomato Tower, 100ft Road, Indiranagar, Bengaluru 560038',
+    this.registeredAddress = 'PriBite Tower, 100ft Road, Indiranagar, Bengaluru 560038',
     this.notificationTemplates = const {},
     required this.updatedAt,
   });
@@ -167,9 +167,9 @@ class PlatformSettingsModel {
       isTelematicsEnabled: json['isTelematicsEnabled'] as bool? ?? true,
       isAiRecommendationsEnabled: json['isAiRecommendationsEnabled'] as bool? ?? true,
       customerSupportPhone: json['customerSupportPhone'] as String? ?? '+91 1800-123-9662',
-      supportEmail: json['supportEmail'] as String? ?? 'support@zomato-clone.internal',
+      supportEmail: json['supportEmail'] as String? ?? 'support@pribite.com',
       fleetSosPhone: json['fleetSosPhone'] as String? ?? '+91 9988770011',
-      registeredAddress: json['registeredAddress'] as String? ?? 'Zomato Tower, 100ft Road, Indiranagar, Bengaluru 560038',
+      registeredAddress: json['registeredAddress'] as String? ?? 'PriBite Tower, 100ft Road, Indiranagar, Bengaluru 560038',
       notificationTemplates: (json['notificationTemplates'] as Map<String, dynamic>?)?.map((k, v) => MapEntry(k, v as String)) ?? {},
       updatedAt: json['updatedAt'] != null ? DateTime.parse(json['updatedAt'] as String) : DateTime.now(),
     );

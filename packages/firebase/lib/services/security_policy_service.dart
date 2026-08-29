@@ -195,14 +195,14 @@ class SecurityPolicyService {
       id: 'audit_${DateTime.now().millisecondsSinceEpoch}_${_auditLogsInMemory.length + 1}',
       actorId: actorId,
       actorRole: actorRole,
-      actorEmail: actorEmail ?? 'admin@zomato-clone.internal',
+      actorEmail: actorEmail ?? 'admin@pribite.internal',
       action: action,
       resourceType: resourceType,
       resourceId: resourceId,
       beforeState: beforeState,
       afterState: afterState,
       ipAddress: ipAddress ?? '127.0.0.1',
-      userAgent: userAgent ?? 'ZomatoAdminPortal/1.0',
+      userAgent: userAgent ?? 'PriBiteAdminPortal/1.0',
       timestamp: DateTime.now(),
     );
 

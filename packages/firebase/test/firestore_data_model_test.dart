@@ -456,7 +456,7 @@ void main() {
         id: 'audit_1',
         actorId: 'admin_01',
         actorRole: UserRole.admin,
-        actorEmail: 'admin@zomato-clone.internal',
+        actorEmail: 'admin@pribite.internal',
         action: 'APPROVE_RESTAURANT',
         resourceType: 'restaurant',
         resourceId: 'rest_1',
